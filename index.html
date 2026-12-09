@@ -364,6 +364,26 @@ html{scroll-padding-top:92px}
 .tm-story-tile:focus-visible,.tm-story-close:focus-visible,.tm-story-step:focus-visible{outline:3px solid #ffbd80;outline-offset:-3px}
 @media(max-width:600px){.tm-stories{padding:45px 0}.tm-stories-grid{gap:9px}.tm-story-tile{border-radius:13px}.tm-story-tile span{font-size:11px;left:8px;bottom:9px}}
 @media(prefers-reduced-motion:reduce){.tm-story-tile img{transition:none}}
+
+/* TEST: after 120 seconds reveal Stories inside an ignition/fire overlay. */
+#tm-ignition-stage[hidden]{display:none!important}
+#tm-ignition-stage{position:fixed;inset:0;z-index:10005;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 85%,#a94524 0%,#4c1c13 28%,#130c0b 70%);animation:tm-ignite-appear .8s ease-out both}
+@keyframes tm-ignite-appear{from{opacity:0}to{opacity:1}}
+.tm-ignition-top{position:relative;text-align:center;padding:35px 50px 5px;max-width:980px;margin:auto}
+.tm-ignition-top h2{font-size:clamp(28px,6vw,60px);margin:0;color:#ffbb70;text-shadow:0 0 34px #ff5c21}
+.tm-ignition-top p{color:#fff3e8;margin:6px 0 0;font-size:15px}
+.tm-ignition-flames{font-size:clamp(48px,12vw,105px);line-height:1.2;filter:drop-shadow(0 0 26px #ff4d00);animation:tm-flame-pulse 1.15s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes tm-flame-pulse{from{transform:scale(.92) rotate(-3deg);filter:drop-shadow(0 0 15px #fd5c18)}to{transform:scale(1.09) rotate(3deg);filter:drop-shadow(0 0 40px #ff8e27)}}
+.tm-ignition-dismiss{position:fixed;right:15px;top:15px;z-index:10007;width:44px;height:44px;border-radius:50%;border:1px solid #ffbc83;background:#1a110ded;color:white;font-size:24px;cursor:pointer}
+#tm-ignition-stage .tm-stories{position:relative;background:transparent;border:0;padding:16px 0 44px}
+#tm-ignition-stage .tm-stories .wrap{max-width:860px}
+#tm-ignition-stage .tm-stories-head{justify-content:center;text-align:center}
+#tm-ignition-stage .tm-stories-sub{margin:0 auto}
+#tm-ignition-stage .tm-stories-grid{max-width:650px;margin:18px auto 0}
+#tm-ignition-stage .tm-stories-actions{justify-content:center}
+#tm-ignition-stage .tm-stories .heading{font-size:clamp(24px,4.5vw,41px)}
+@media(max-width:600px){.tm-ignition-top{padding:42px 45px 0}.tm-ignition-flames{font-size:60px}#tm-ignition-stage .tm-stories{padding-top:8px}#tm-ignition-stage .tm-stories-grid{gap:7px}}
+@media(prefers-reduced-motion:reduce){#tm-ignition-stage,.tm-ignition-flames{animation:none}}
 </style><meta content="#0e0d0c" name="theme-color"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="#100d0b" name="theme-color"/><meta content="website" property="og:type"/><meta content="el_GR" property="og:locale"/><meta content="Τσεκούρι Μαχαλά" property="og:site_name"/><meta property="og:title" content="Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο &amp; Πρόγραμμα"/><meta property="og:description" content="Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία."/><meta content="summary_large_image" name="twitter:card"/><meta content="index,follow,max-image-preview:large" name="googlebot"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tsekouri-maxala.gr/#website","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά","alternateName":["Tsekouri Maxala","Tsekouri Mahala","Τσεκούρι Μαχαλά Φλώρινα"],"inLanguage":"el-GR","description":"Επίσημη ιστοσελίδα της εθελοντικής ομάδας Τσεκούρι Μαχαλά για τις παραδοσιακές Φωτιές της Φλώρινας.","publisher":{"@id":"https://tsekouri-maxala.gr/#group"}},{"@type":"Organization","@id":"https://tsekouri-maxala.gr/#group","name":"Εθελοντική ομάδα Τσεκούρι Μαχαλά","alternateName":["Τσεκούρι Μαχαλά","Tsekouri Maxala","Tsekouri Mahala"],"url":"https://tsekouri-maxala.gr/","description":"Εθελοντική ομάδα γειτονιάς που συμμετέχει στο χριστουγεννιάτικο έθιμο των Φωτιών της Φλώρινας.","sameAs":["https://www.facebook.com/tsekourimaxala/","https://www.instagram.com/tsekouri_maxala/"],"areaServed":{"@type":"Place","name":"Φλώρινα, Δυτική Μακεδονία, Ελλάδα"}},{"@type":"WebPage","@id":"https://tsekouri-maxala.gr/#webpage","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο & Πρόγραμμα","description":"Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία.","inLanguage":"el-GR","isPartOf":{"@id":"https://tsekouri-maxala.gr/#website"},"about":[{"@type":"Thing","name":"Φωτιές της Φλώρινας"},{"@type":"Thing","name":"Χριστουγεννιάτικα έθιμα Φλώρινας"}],"primaryImageOfPage":{"@type":"ImageObject","url":"https://tsekouri-maxala.gr/assets/photo-02.webp"}}]}</script><style>
 /* Sponsor menu refinements */
 .navlinks{gap:15px}.navlinks a{font-size:12px}.navlinks a[href="#chorigoi"]{color:#ffb178;font-weight:850}.sponsor-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.sponsor-bottom .btn{white-space:nowrap}
@@ -432,6 +452,9 @@ html{scroll-padding-top:92px}
 </div>
 </div>
 </section>
+<div id="tm-ignition-stage" hidden aria-label="Δοκιμαστικό άναμμα φωτιάς και Stories">
+<button class="tm-ignition-dismiss" id="tm-ignition-dismiss" type="button" aria-label="Κλείσιμο της δοκιμής">×</button>
+<div class="tm-ignition-top"><div class="tm-ignition-flames" aria-hidden="true">🔥🔥🔥</div><h2>Η φωτιά άναψε!</h2><p>Δοκιμαστική ενεργοποίηση μετά από 120 δευτερόλεπτα</p></div>
 <section class="tm-stories" id="stigmes" aria-labelledby="tm-stories-heading">
   <div class="wrap">
     <div class="tm-stories-head"><div><div class="kicker">🔥 ΟΙ ΣΤΙΓΜΕΣ ΣΑΣ</div><h2 class="heading" id="tm-stories-heading">Οι στιγμές του Τσεκούρι Μαχαλά</h2><p class="tm-stories-sub">Μια βραδιά, μια φωτιά, εκατοντάδες αναμνήσεις. Δες πώς θα εμφανίζονται οι στιγμές της παρέας μας, σε κάθετα Stories που αλλάζουν κάθε 5 δευτερόλεπτα.</p></div></div>
@@ -444,6 +467,7 @@ html{scroll-padding-top:92px}
     <p class="note">Όταν ενεργοποιηθεί το σύστημα, οι εγκεκριμένες φωτογραφίες θα προβάλλονται για 24 ώρες. Δεν γίνεται αποστολή φωτογραφιών σε αυτή τη δοκιμαστική έκδοση.</p>
   </div>
 </section>
+</div><!-- tm-ignition-stage -->
 <div class="tm-story-modal" id="tm-story-modal" hidden role="dialog" aria-modal="true" aria-label="Προβολή στιγμών Τσεκούρι Μαχαλά">
   <div class="tm-story-frame">
     <img class="tm-story-photo" id="tm-story-photo" alt="" src="assets/photo-02.webp">
@@ -814,7 +838,30 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
 </script>
 
 <script>
-/* Tsekouri Stories preview: does not call an upload API or change the existing animation. */
+/* 120-second preview. Production switch: trigger at the actual ignition time instead. */
+(()=>{
+  const stage=document.getElementById('tm-ignition-stage');
+  const dismiss=document.getElementById('tm-ignition-dismiss');
+  if(!stage||!dismiss)return;
+  let priorFocus=null;
+  const activate=()=>{
+    priorFocus=document.activeElement;
+    stage.hidden=false;
+    document.body.style.overflow='hidden';
+    dismiss.focus();
+  };
+  const deactivate=()=>{
+    stage.hidden=true;
+    document.body.style.overflow='';
+    if(priorFocus?.focus)priorFocus.focus();
+  };
+  dismiss.addEventListener('click',deactivate);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!stage.hidden&&document.getElementById('tm-story-modal')?.hidden)deactivate();
+  });
+  setTimeout(activate,120000);
+})();
+/* Tsekouri Stories preview: no upload API is called. */
 (()=>{
   const data=[
     {src:'assets/photo-02.webp',label:'🔥 Η φωτιά μας'},
@@ -846,7 +893,7 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
     timer=setTimeout(()=>{if(index===data.length-1)hide();else show(index+1);},5000);
   }
   function open(n){priorFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';show(n);close.focus();}
-  function hide(){stop();modal.hidden=true;document.body.style.overflow='';if(priorFocus?.focus)priorFocus.focus();}
+  function hide(){stop();modal.hidden=true;document.body.style.overflow=document.getElementById('tm-ignition-stage')?.hidden?'':'hidden';if(priorFocus?.focus)priorFocus.focus();}
   document.querySelectorAll('[data-tm-story]').forEach(button=>button.addEventListener('click',()=>open(Number(button.dataset.tmStory))));
   close.addEventListener('click',hide);
   previous.addEventListener('click',()=>show(index-1));
