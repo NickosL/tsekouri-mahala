@@ -501,6 +501,48 @@ html{scroll-padding-top:92px}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"/>
 <link rel="shortcut icon" href="/favicon.ico"/>
 <link rel="apple-touch-icon" href="/favicon.png"/>
+
+<style id="tm-clean-visual-polish">
+/* Τσεκούρι Μαχαλά — διακριτικό καθάρισμα εμφάνισης.
+   Μόνο CSS: δεν αλλάζει λειτουργία, περιεχόμενο, SEO ή animation. */
+:root { --tm-clean-border: rgba(224,167,120,.19); }
+body { -webkit-font-smoothing: antialiased; }
+main > .section { padding-top: clamp(62px,7vw,86px); padding-bottom: clamp(62px,7vw,86px); }
+main > .section .wrap > .kicker,
+main > .section .wrap > div > .kicker { letter-spacing: .14em; }
+main .heading { letter-spacing: -.035em; max-width: 860px; line-height: 1.13; }
+main .lead { max-width: 740px; line-height: 1.72; }
+main .panel, main .news-card, main .faq-item, main .press-card,
+main .program-day, main .sponsor-tile, main .major-sponsor-slot {
+  border-color: var(--tm-clean-border);
+  box-shadow: none;
+}
+main .panel, main .news-card, main .press-card { padding: clamp(20px,3vw,29px); }
+main .news-grid, main .press-grid, main .sponsor-grid,
+main .major-sponsor-grid { gap: clamp(14px,2.1vw,22px); }
+main .news-card p, main .press-card p, main .faq-item p { line-height: 1.72; }
+main .carousel-box { box-shadow: 0 16px 38px rgba(0,0,0,.24); }
+main .cardtitle { font-size: 15px; line-height: 1.4; }
+main .program-layout { gap: clamp(20px,3vw,34px); }
+main .program-day-head { padding: 18px 22px; }
+main .program-items { padding-left: 21px; padding-right: 21px; }
+main .program-item { padding-top: 15px; padding-bottom: 15px; }
+main .featured-sponsor { box-shadow: none; }
+main .btn, main .program-share-btn { transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+main .section + .section { border-top: 1px solid rgba(255,255,255,.035); }
+@media (max-width: 780px) {
+  main > .section { padding-top: 55px; padding-bottom: 55px; }
+  main .heading { margin-top: 10px; margin-bottom: 15px; }
+  main .lead { font-size: 15.5px; }
+  main .program-day-head { padding: 16px 18px; }
+  main .program-items { padding-left: 16px; padding-right: 16px; }
+  main .program-item { padding-top: 14px; padding-bottom: 14px; }
+  main .news-card, main .press-card, main .panel { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .btn, main .program-share-btn { transition: none; }
+}
+</style>
 </head>
 <body><header class="nav"><div class="wrap navin"><a class="brand" href="#home"><span aria-label="Λογότυπο Τσεκούρι Μαχαλά" class="brand-logo"><img alt="Λογότυπο Τσεκούρι Μαχαλά" decoding="async" loading="lazy" src="assets/photo-01.webp"/></span><span>ΤΣΕΚΟΥΡΙ ΜΑΧΑΛΑ</span></a><nav class="navlinks"><a href="#paradosi">Η παράδοση</a><a href="#programma">Πρόγραμμα</a><a href="#photos">Φωτογραφίες</a><a href="#nea">Νέα</a><a href="#topos">Τοποθεσία</a><a href="#chorigoi">Χορηγοί</a></nav><details class="mobile-nav"><summary aria-label="Άνοιγμα μενού">☰ <span>Μενού</span></summary><div class="mobile-nav-list"><a href="#home">Αρχική</a><a href="#paradosi">Η παράδοση</a><a href="#programma">Πρόγραμμα</a><a href="#photos">Φωτογραφίες</a><a href="#nea">Νέα &amp; άρθρα</a><a href="#topos">Τοποθεσία</a><a href="#merch">Merch</a><a href="#chorigoi">Χορηγοί</a></div></details><a class="btn" href="#topos" style="padding:11px 16px;font-size:12px">Βρες μας ↗</a></div></header>
 <main>
