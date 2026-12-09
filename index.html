@@ -384,6 +384,104 @@ html{scroll-padding-top:92px}
 #tm-ignition-stage .tm-stories .heading{font-size:clamp(24px,4.5vw,41px)}
 @media(max-width:600px){.tm-ignition-top{padding:42px 45px 0}.tm-ignition-flames{font-size:60px}#tm-ignition-stage .tm-stories{padding-top:8px}#tm-ignition-stage .tm-stories-grid{gap:7px}}
 @media(prefers-reduced-motion:reduce){#tm-ignition-stage,.tm-ignition-flames{animation:none}}
+
+/* Scene: accelerated 120-second rehearsal; production 24 Dec 00:00–18:00 Athens. */
+.tm-scene{--sky-top:#050817;--sky-bottom:#2a1420;--daylight:0;--fire-scale:1;--crowd-opacity:1;position:relative;max-width:980px;height:clamp(290px,49vw,480px);margin:10px auto 0;overflow:hidden;border:1px solid #92512d;border-radius:22px;background:linear-gradient(to bottom,var(--sky-top),var(--sky-bottom));isolation:isolate;box-shadow:0 12px 50px #0007}
+.tm-scene .tm-stars{position:absolute;inset:0;background-image:radial-gradient(1.7px 1.7px at 9% 12%,#fff 80%,transparent),radial-gradient(2px 2px at 27% 28%,#fff 80%,transparent),radial-gradient(1px 1px at 65% 8%,#fff 80%,transparent),radial-gradient(2px 2px at 83% 21%,#fff 80%,transparent),radial-gradient(1px 1px at 50% 34%,#fff 80%,transparent);opacity:calc(1 - var(--daylight));transition:opacity 1s}
+.tm-scene .tm-sun{position:absolute;width:72px;height:72px;border-radius:50%;top:14%;left:76%;background:#ffe5a0;box-shadow:0 0 42px #ffd08099;opacity:var(--daylight);transform:translateY(calc((1 - var(--daylight))*100px))}
+.tm-scenery{position:absolute;bottom:15%;width:100%;height:34%;background:linear-gradient(transparent 8%,#15171a 9%);clip-path:polygon(0 42%,6% 42%,6% 12%,14% 12%,14% 48%,18% 48%,18% 21%,29% 21%,29% 50%,35% 50%,35% 8%,43% 8%,43% 40%,53% 40%,53% 22%,61% 22%,61% 55%,69% 55%,69% 12%,77% 12%,77% 44%,85% 44%,85% 18%,92% 18%,92% 52%,100% 52%,100% 100%,0 100%);opacity:.85}
+.tm-ground{position:absolute;bottom:0;width:100%;height:24%;background:linear-gradient(#1b1816,#0b0c0d)}
+.tm-fire-area{position:absolute;bottom:13%;left:50%;height:58%;width:34%;transform:translateX(-50%) scale(var(--fire-scale));transform-origin:50% 100%;transition:transform .65s linear;filter:drop-shadow(0 0 24px #fa4a0b)}
+.tm-fire-glow{position:absolute;inset:7% -45% -15%;border-radius:50%;background:radial-gradient(ellipse at bottom,#ff9a273d,transparent 65%);animation:tm-glow 2s infinite alternate}
+.tm-flame{position:absolute;bottom:6%;width:45%;height:85%;border-radius:15% 85% 40% 60%;transform-origin:50% 100%;background:linear-gradient(to top,#ff2900 2%,#ff7b03 47%,#ffe783 78%,transparent 100%);filter:blur(1px);animation:tm-fire-waver 1.45s ease-in-out infinite alternate}
+.tm-flame.f1{left:28%;height:100%;transform:rotate(-8deg)}.tm-flame.f2{left:10%;height:76%;animation-delay:-.4s}.tm-flame.f3{right:7%;height:81%;animation-delay:-.8s}.tm-flame.f4{left:37%;height:65%;width:24%;background:linear-gradient(to top,#ffb100,#ffeb8c,transparent);animation-delay:-1s}
+.tm-log{position:absolute;bottom:0;left:15%;width:74%;height:15px;border-radius:12px;background:#31201a;border:2px solid #65432b;transform:rotate(11deg)}.tm-log.l2{transform:rotate(-13deg)}
+.tm-crowd{position:absolute;bottom:10%;width:100%;height:22%;display:flex;align-items:end;justify-content:space-around;opacity:var(--crowd-opacity);transition:opacity .8s}
+.tm-person{position:relative;display:block;width:17px;height:58px;background:#100e10;border-radius:8px 8px 2px 2px;transform:scale(var(--person-scale,1));transform-origin:bottom}
+.tm-person:before{content:'';position:absolute;top:-17px;left:-3px;width:23px;height:23px;border-radius:50%;background:#100e10}.tm-person:after{content:'';position:absolute;top:17px;left:-7px;width:31px;height:10px;background:#100e10;border-radius:9px;transform:rotate(var(--arm,-10deg))}
+.tm-scene-info{position:absolute;top:15px;left:17px;right:17px;z-index:3;display:flex;justify-content:space-between;align-items:start;gap:12px;font-size:13px;font-weight:800;text-shadow:0 2px 8px #000}
+.tm-scene-time{border-radius:30px;background:#110d0bc7;border:1px solid #bc7348;padding:8px 12px}
+.tm-scene-status{font-size:13px;color:#ffe2c6;text-align:center;margin:14px 0 4px;min-height:20px}
+.tm-scene-progress{height:6px;max-width:980px;margin:0 auto 12px;border-radius:99px;background:#4b3027;overflow:hidden}.tm-scene-progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff4b1f,#ffbd6d);transition:width .5s linear}
+@keyframes tm-fire-waver{from{translate:-6% 0;scale:.91 1;rotate:-6deg}to{translate:6% 0;scale:1.04 .92;rotate:7deg}}
+@keyframes tm-glow{to{opacity:.5;scale:1.13}}
+@media(max-width:600px){.tm-scene{height:330px;margin:8px 9px 0}.tm-scene-info{font-size:11px;left:10px;right:10px}.tm-person{scale:.72}.tm-scene-progress{margin-left:9px;margin-right:9px}}
+@media(prefers-reduced-motion:reduce){.tm-flame,.tm-fire-glow{animation:none}}
+
+/* FULLSCREEN FIRE EXPERIENCE — 120-second preview / real-time event */
+#tm-ignition-stage{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;background:#080b13;z-index:10005}
+#tm-ignition-stage .tm-scene{position:absolute;inset:0;max-width:none;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(to bottom,var(--sky-top) 0%,var(--sky-mid,#292039) 55%,var(--sky-bottom) 100%)}
+#tm-ignition-stage .tm-ignition-top{position:absolute;top:clamp(60px,10vh,100px);left:0;right:0;z-index:8;pointer-events:none;padding:0 62px;text-shadow:0 3px 20px #000b}
+#tm-ignition-stage .tm-ignition-top h2{font-size:clamp(23px,4.7vw,46px);color:#fff3dd}
+#tm-ignition-stage .tm-ignition-top p{font-size:clamp(11px,1.8vw,15px)}
+#tm-ignition-stage .tm-ignition-dismiss{position:absolute;z-index:20;right:18px;top:17px}
+#tm-ignition-stage .tm-scene-info{top:17px;left:15px;right:74px;z-index:10;justify-content:flex-start;align-items:center;font-size:clamp(10px,1.4vw,14px)}
+#tm-ignition-stage .tm-scene-info span:last-child{margin-left:auto}
+#tm-ignition-stage .tm-scenery{bottom:12%;height:42%;opacity:calc(.94 - var(--daylight) * .22);background:linear-gradient(to bottom,#272b35 0%,#11161d 100%)}
+#tm-ignition-stage .tm-ground{height:28%;bottom:0;background:linear-gradient(to bottom,rgba(18,20,24,.25),#131213 48%,#100e0e);opacity:calc(1 - var(--daylight)*.2)}
+#tm-ignition-stage .tm-fire-area{bottom:13%;height:clamp(230px,61vh,640px);width:clamp(220px,32vw,520px);z-index:4;filter:drop-shadow(0 0 42px #f85a12)}
+#tm-ignition-stage .tm-crowd{bottom:10%;height:30%;z-index:6;justify-content:space-evenly;opacity:1;pointer-events:none}
+#tm-ignition-stage .tm-person{width:clamp(13px,1.55vw,24px);height:clamp(42px,8.5vh,85px);background:#08090d;filter:drop-shadow(0 0 2px #1a1718);transition:none}
+#tm-ignition-stage .tm-person:before,#tm-ignition-stage .tm-person:after{background:#08090d}
+#tm-ignition-stage .tm-person:nth-child(even){margin-bottom:4vh}
+#tm-ignition-stage .tm-person:nth-child(3n){margin-bottom:9vh}
+#tm-ignition-stage .tm-sun{width:clamp(65px,9vw,135px);height:clamp(65px,9vw,135px);top:22%;left:77%;background:#ffe5a0;box-shadow:0 0 80px 30px #ffd08066}
+#tm-ignition-stage .tm-stars{background-size:100% 100%}
+#tm-ignition-stage .tm-scene-status{position:absolute;bottom:clamp(89px,14vh,130px);left:12px;right:12px;z-index:11;margin:0;font-size:clamp(12px,2.1vw,17px);font-weight:750;text-shadow:0 3px 12px #000,0 1px 5px #000}
+#tm-ignition-stage .tm-scene-progress{position:absolute;bottom:clamp(65px,10vh,87px);left:clamp(15px,5vw,85px);right:clamp(15px,5vw,85px);z-index:11;height:7px;max-width:none;margin:0;background:#130b0b99;border:1px solid #fff4}
+.tm-ignite-stories-toggle[hidden]{display:none!important}
+.tm-ignite-stories-toggle{position:absolute;bottom:clamp(15px,3vh,28px);left:50%;transform:translateX(-50%);z-index:12;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer;border:1px solid #ffc180;background:#1f100ce8;color:#fff4ea;border-radius:999px;padding:12px 24px;font-weight:850;font-size:14px;box-shadow:0 5px 25px #0009}
+.tm-ignite-stories-toggle:hover{background:#7f3b1a}
+#tm-ignition-stage .tm-stories[hidden]{display:none!important}
+#tm-ignition-stage .tm-stories{position:absolute;z-index:13;left:0;right:0;bottom:0;max-height:76dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(17,11,9,.97),rgba(12,9,8,.99));border-top:1px solid #af6b38;border-radius:24px 24px 0 0;padding:20px 10px 24px;box-shadow:0 -16px 70px #000b}
+#tm-ignition-stage .tm-stories-head{padding-right:45px}
+#tm-ignition-stage .tm-stories-grid{margin-top:12px}
+.tm-stories-sheet-close{position:sticky;top:0;float:right;z-index:4;border:1px solid #bd7d4a;border-radius:50%;width:36px;height:36px;background:#281811;color:white;font-size:24px;cursor:pointer}
+@media(max-width:600px){#tm-ignition-stage .tm-ignition-top{top:70px;padding:0 30px}#tm-ignition-stage .tm-scene-info{right:60px;font-size:10px;gap:6px;flex-wrap:wrap}#tm-ignition-stage .tm-scene-time{padding:7px 8px}#tm-ignition-stage .tm-fire-area{width:58vw;height:48vh;bottom:18%}#tm-ignition-stage .tm-crowd{bottom:15%;height:22%}#tm-ignition-stage .tm-person{scale:1}#tm-ignition-stage .tm-scene-status{bottom:100px}#tm-ignition-stage .tm-scene-progress{bottom:75px}#tm-ignition-stage .tm-stories{max-height:82dvh}}
+
+/* Χριστουγεννιάτικη ευχή και διακριτική προεπισκόπηση Stories */
+#tm-ignition-stage .tm-ignition-top{top:clamp(67px,11vh,104px);max-width:980px;padding:0 24px}
+#tm-ignition-stage .tm-ignition-top h2{font-size:clamp(20px,3.8vw,40px);line-height:1.16;color:#fff4db;text-wrap:balance}
+#tm-ignition-stage .tm-ignition-top p{font-size:clamp(12px,1.55vw,16px);line-height:1.5;max-width:730px;margin:9px auto 0;color:#ffebda}
+#tm-ignition-stage .tm-stories-peek{position:absolute;left:0;right:0;bottom:0;z-index:12;min-height:130px;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 18px max(16px,env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0%,rgba(13,9,10,.88) 24%,rgba(12,9,10,.98) 100%);border-top:1px solid #ffffff20}
+#tm-ignition-stage .tm-stories-peek-label{color:#ffe0c4;font-size:13px;font-weight:850;white-space:nowrap}
+#tm-ignition-stage .tm-stories-peek>button[data-tm-story]{width:62px;height:85px;flex:none;border-radius:12px;overflow:hidden;padding:0;border:2px solid #fa994f;background:#251710;cursor:pointer;box-shadow:0 4px 12px #0008}
+#tm-ignition-stage .tm-stories-peek>button[data-tm-story] img{width:100%;height:100%;display:block;object-fit:cover}
+#tm-ignition-stage .tm-stories-peek .tm-ignite-stories-toggle{position:static;transform:none;padding:11px 16px;font-size:12px;box-shadow:none}
+#tm-ignition-stage .tm-scene-status{bottom:188px}
+#tm-ignition-stage .tm-scene-progress{bottom:165px}
+@media(max-width:600px){
+ #tm-ignition-stage .tm-ignition-top{top:83px;padding:0 15px}
+ #tm-ignition-stage .tm-ignition-top h2{font-size:clamp(20px,5.1vw,28px)}
+ #tm-ignition-stage .tm-ignition-top p{font-size:11px;line-height:1.36;margin-top:6px}
+ #tm-ignition-stage .tm-stories-peek{gap:7px;min-height:115px;padding:11px 8px max(11px,env(safe-area-inset-bottom))}
+ #tm-ignition-stage .tm-stories-peek-label{font-size:10px}
+ #tm-ignition-stage .tm-stories-peek>button[data-tm-story]{width:49px;height:69px;border-radius:10px}
+ #tm-ignition-stage .tm-stories-peek .tm-ignite-stories-toggle{padding:9px 10px;font-size:11px}
+ #tm-ignition-stage .tm-scene-status{bottom:163px;font-size:12px}
+ #tm-ignition-stage .tm-scene-progress{bottom:143px}
+}
+@media(max-width:360px){#tm-ignition-stage .tm-stories-peek{gap:5px}#tm-ignition-stage .tm-stories-peek>button[data-tm-story]{width:41px;height:59px}}
+
+/* Story call-to-action: compact on desktop, separate centered row on phones */
+#tm-ignition-stage .tm-stories-peek{flex-wrap:wrap;row-gap:7px}
+#tm-ignition-stage .tm-stories-peek .tm-ignite-stories-toggle{white-space:normal;text-align:center;line-height:1.3}
+@media(max-width:600px){
+ #tm-ignition-stage .tm-stories-peek .tm-ignite-stories-toggle{flex:0 0 auto;max-width:100%;padding:8px 14px;font-size:12px}
+ #tm-ignition-stage .tm-stories-peek{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+
+/* Tsekouri upload: isolated form, no changes to SEO or fire animation */
+.tm-upload-action{border:1px solid #ffc08b;border-radius:999px;background:#ff842e;color:#190e08;font:850 13px system-ui;padding:10px 13px;cursor:pointer;white-space:nowrap}
+.tm-upload-modal[hidden]{display:none!important}.tm-upload-modal{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;background:rgba(0,0,0,.86);padding:16px;overflow-y:auto}
+.tm-upload-panel{position:relative;width:min(100%,480px);max-height:calc(100dvh - 32px);overflow:auto;background:#20150f;color:#fff4ea;border:1px solid #b46a35;box-shadow:0 20px 70px #000b;border-radius:22px;padding:27px}
+.tm-upload-panel h2{margin:0 35px 12px 0;font-size:clamp(22px,5vw,29px)}.tm-upload-panel p,.tm-upload-panel small{color:#e0c3af;line-height:1.55}.tm-upload-panel form{display:grid;gap:12px;margin:18px 0}.tm-upload-panel label{font-size:14px;font-weight:700}
+.tm-upload-panel input[type=file]{width:100%;padding:12px;border:1px solid #a36943;border-radius:12px;color:#fff;background:#302015}
+.tm-upload-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:500!important}.tm-upload-consent input{margin-top:5px;flex-shrink:0}
+.tm-upload-panel button[type=submit]{padding:14px 16px;border:0;border-radius:99px;background:#fa8129;color:#211107;font:850 15px system-ui;cursor:pointer}.tm-upload-panel button:disabled{opacity:.55;cursor:not-allowed}
+.tm-upload-close{position:absolute;right:13px;top:11px;width:38px;height:38px;border:1px solid #835334;border-radius:50%;background:#3a261c;color:white;font-size:25px;cursor:pointer}
+.tm-upload-result{font-size:13px;min-height:20px}
+@media(max-width:600px){.tm-upload-panel{padding:21px}.tm-upload-action{font-size:12px;padding:9px 11px}}
 </style><meta content="#0e0d0c" name="theme-color"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="#100d0b" name="theme-color"/><meta content="website" property="og:type"/><meta content="el_GR" property="og:locale"/><meta content="Τσεκούρι Μαχαλά" property="og:site_name"/><meta property="og:title" content="Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο &amp; Πρόγραμμα"/><meta property="og:description" content="Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία."/><meta content="summary_large_image" name="twitter:card"/><meta content="index,follow,max-image-preview:large" name="googlebot"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tsekouri-maxala.gr/#website","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά","alternateName":["Tsekouri Maxala","Tsekouri Mahala","Τσεκούρι Μαχαλά Φλώρινα"],"inLanguage":"el-GR","description":"Επίσημη ιστοσελίδα της εθελοντικής ομάδας Τσεκούρι Μαχαλά για τις παραδοσιακές Φωτιές της Φλώρινας.","publisher":{"@id":"https://tsekouri-maxala.gr/#group"}},{"@type":"Organization","@id":"https://tsekouri-maxala.gr/#group","name":"Εθελοντική ομάδα Τσεκούρι Μαχαλά","alternateName":["Τσεκούρι Μαχαλά","Tsekouri Maxala","Tsekouri Mahala"],"url":"https://tsekouri-maxala.gr/","description":"Εθελοντική ομάδα γειτονιάς που συμμετέχει στο χριστουγεννιάτικο έθιμο των Φωτιών της Φλώρινας.","sameAs":["https://www.facebook.com/tsekourimaxala/","https://www.instagram.com/tsekouri_maxala/"],"areaServed":{"@type":"Place","name":"Φλώρινα, Δυτική Μακεδονία, Ελλάδα"}},{"@type":"WebPage","@id":"https://tsekouri-maxala.gr/#webpage","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο & Πρόγραμμα","description":"Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία.","inLanguage":"el-GR","isPartOf":{"@id":"https://tsekouri-maxala.gr/#website"},"about":[{"@type":"Thing","name":"Φωτιές της Φλώρινας"},{"@type":"Thing","name":"Χριστουγεννιάτικα έθιμα Φλώρινας"}],"primaryImageOfPage":{"@type":"ImageObject","url":"https://tsekouri-maxala.gr/assets/photo-02.webp"}}]}</script><style>
 /* Sponsor menu refinements */
 .navlinks{gap:15px}.navlinks a{font-size:12px}.navlinks a[href="#chorigoi"]{color:#ffb178;font-weight:850}.sponsor-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.sponsor-bottom .btn{white-space:nowrap}
@@ -454,8 +552,24 @@ html{scroll-padding-top:92px}
 </section>
 <div id="tm-ignition-stage" hidden aria-label="Δοκιμαστικό άναμμα φωτιάς και Stories">
 <button class="tm-ignition-dismiss" id="tm-ignition-dismiss" type="button" aria-label="Κλείσιμο της δοκιμής">×</button>
-<div class="tm-ignition-top"><div class="tm-ignition-flames" aria-hidden="true">🔥🔥🔥</div><h2>Η φωτιά άναψε!</h2><p>Δοκιμή ανάμματος φωτιάς · Stories</p></div>
-<section class="tm-stories" id="stigmes" aria-labelledby="tm-stories-heading">
+<div class="tm-ignition-top"><h2>🔥 Το Τσεκούρι Μαχαλά σάς ευχαριστεί!</h2><p>Καλά Χριστούγεννα και ευτυχισμένο το νέο έτος! ✨<br>Με υγεία, αγάπη και ζεστασιά σε κάθε σπίτι — και η φλόγα της παρέας μας να μας ενώνει πάντα. ❤️</p></div>
+<div class="tm-scene" id="tm-scene" role="img" aria-label="Κινούμενη φωτιά με κόσμο, από τη νύχτα μέχρι το απόγευμα">
+  <div class="tm-stars"></div><div class="tm-sun"></div><div class="tm-scenery"></div><div class="tm-ground"></div>
+  <div class="tm-fire-area"><div class="tm-fire-glow"></div><i class="tm-flame f1"></i><i class="tm-flame f2"></i><i class="tm-flame f3"></i><i class="tm-flame f4"></i><i class="tm-log"></i><i class="tm-log l2"></i></div>
+  <div class="tm-crowd" aria-hidden="true"><i class="tm-person" style="--person-scale:1.15;--arm:20deg"></i><i class="tm-person" style="--person-scale:0.85;--arm:-12deg"></i><i class="tm-person" style="--person-scale:1.2;--arm:12deg"></i><i class="tm-person" style="--person-scale:0.75;--arm:-14deg"></i><i class="tm-person" style="--person-scale:1;--arm:-12deg"></i><i class="tm-person" style="--person-scale:1.1;--arm:20deg"></i><i class="tm-person" style="--person-scale:0.85;--arm:12deg"></i><i class="tm-person" style="--person-scale:0.95;--arm:-20deg"></i><i class="tm-person" style="--person-scale:1.1;--arm:18deg"></i><i class="tm-person" style="--person-scale:1;--arm:-10deg"></i><i class="tm-person" style="--person-scale:0.78;--arm:18deg"></i><i class="tm-person" style="--person-scale:1.05;--arm:-14deg"></i></div>
+  <div class="tm-scene-info"><span class="tm-scene-time" id="tm-scene-clock">00:00 · Μεσάνυχτα</span><span class="tm-scene-time" id="tm-scene-left">02:00 TEST</span></div>
+</div>
+<div class="tm-scene-status" id="tm-scene-status" aria-live="polite">Η φωτιά μόλις άναψε! Ο κόσμος γιορτάζει.</div>
+<div class="tm-scene-progress"><i id="tm-scene-bar"></i></div>
+<div class="tm-stories-peek" aria-label="Μικρή προεπισκόπηση των Stories">
+  <span class="tm-stories-peek-label">📸 Οι στιγμές σας</span>
+  <button type="button" data-tm-story="0" aria-label="Άνοιγμα Story: Η φωτιά μας"><img src="assets/photo-02.webp" alt=""></button>
+  <button type="button" data-tm-story="1" aria-label="Άνοιγμα Story: Η παρέα"><img src="assets/photo-03.webp" alt=""></button>
+  <button type="button" data-tm-story="2" aria-label="Άνοιγμα Story: Η μεγάλη νύχτα"><img src="assets/photo-04.webp" alt=""></button>
+  <button class="tm-ignite-stories-toggle" id="tm-ignite-stories-toggle" type="button" aria-expanded="false" aria-controls="stigmes">📸 Δες όλα τα Stories</button><button type="button" class="tm-upload-action" data-tm-upload>＋ Μοιράσου τη στιγμή σου</button>
+</div>
+<section class="tm-stories" hidden id="stigmes" aria-labelledby="tm-stories-heading">
+  <button class="tm-stories-sheet-close" id="tm-stories-sheet-close" type="button" aria-label="Κλείσιμο Stories">×</button>
   <div class="wrap">
     <div class="tm-stories-head"><div><div class="kicker">🔥 ΟΙ ΣΤΙΓΜΕΣ ΣΑΣ</div><h2 class="heading" id="tm-stories-heading">Οι στιγμές του Τσεκούρι Μαχαλά</h2><p class="tm-stories-sub">Μια βραδιά, μια φωτιά, εκατοντάδες αναμνήσεις. Δες πώς θα εμφανίζονται οι στιγμές της παρέας μας, σε κάθετα Stories που αλλάζουν κάθε 5 δευτερόλεπτα.</p></div></div>
     <div class="tm-stories-grid" aria-label="Δοκιμαστική προεπισκόπηση Stories">
@@ -463,11 +577,26 @@ html{scroll-padding-top:92px}
       <button class="tm-story-tile" type="button" data-tm-story="1" aria-label="Προβολή Story: Η παρέα"><img src="assets/photo-03.webp" loading="lazy" alt="Στιγμή από τη συλλογή της ομάδας"><span>❤️ Η παρέα</span></button>
       <button class="tm-story-tile" type="button" data-tm-story="2" aria-label="Προβολή Story: Η μεγάλη νύχτα"><img src="assets/photo-04.webp" loading="lazy" alt="Η μεγάλη νύχτα της φωτιάς"><span>✨ Η μεγάλη νύχτα</span></button>
     </div>
-    <div class="tm-stories-actions"><button type="button" class="btn" id="tm-stories-upload-info">📸 Μοιράσου τη στιγμή σου</button><span class="tm-stories-info" id="tm-stories-status" role="status">Προεπισκόπηση με φωτογραφίες της ομάδας. Οι αποστολές επισκεπτών δεν έχουν ανοίξει ακόμη.</span></div>
+    <div class="tm-stories-actions"><button type="button" class="btn" id="tm-stories-upload-info" data-tm-upload>📸 Μοιράσου τη στιγμή σου</button><span class="tm-stories-info" id="tm-stories-status" role="status">Προεπισκόπηση με φωτογραφίες της ομάδας. Οι αποστολές επισκεπτών δεν έχουν ανοίξει ακόμη.</span></div>
     <p class="note">Όταν ενεργοποιηθεί το σύστημα, οι εγκεκριμένες φωτογραφίες θα προβάλλονται για 24 ώρες. Δεν γίνεται αποστολή φωτογραφιών σε αυτή τη δοκιμαστική έκδοση.</p>
   </div>
 </section>
 </div><!-- tm-ignition-stage -->
+<div class="tm-upload-modal" id="tm-upload-modal" role="dialog" aria-modal="true" aria-labelledby="tm-upload-title" hidden>
+ <div class="tm-upload-panel">
+  <button type="button" class="tm-upload-close" id="tm-upload-close" aria-label="Κλείσιμο">×</button>
+  <h2 id="tm-upload-title">📸 Μοιράσου τη στιγμή σου</h2>
+  <p>Μία φωτογραφία ανά browser. Οι φωτογραφίες μπορεί να εμφανιστούν δημόσια για 24 ώρες και να διατηρηθούν στο ιδιωτικό αρχείο της ομάδας.</p>
+  <form id="tm-upload-form">
+   <label for="tm-upload-photo">Επίλεξε φωτογραφία (JPEG ή PNG, έως 5 MB)</label>
+   <input id="tm-upload-photo" name="photo" type="file" accept="image/jpeg,image/png" required>
+   <label class="tm-upload-consent"><input type="checkbox" id="tm-upload-agree" required> Έχω δικαίωμα να μοιραστώ τη φωτογραφία και συναινώ στη δημόσια προβολή της. Δεν ανεβάζω φωτογραφία άλλων προσώπων χωρίς τη σχετική άδεια, ιδιαίτερα παιδιών.</label>
+   <button type="submit" id="tm-upload-submit">🔥 Δημοσίευση φωτογραφίας</button>
+  </form>
+  <p class="tm-upload-result" id="tm-upload-result" role="status" aria-live="polite">Οι αποστολές δεν έχουν ενεργοποιηθεί ακόμη.</p>
+  <small>Για αφαίρεση φωτογραφίας επικοινώνησε με την ομάδα. Η αποστολή παραμένει ανενεργή έως την ολοκλήρωση της ασφαλούς σύνδεσης.</small>
+ </div>
+</div>
 <div class="tm-story-modal" id="tm-story-modal" hidden role="dialog" aria-modal="true" aria-label="Προβολή στιγμών Τσεκούρι Μαχαλά">
   <div class="tm-story-frame">
     <img class="tm-story-photo" id="tm-story-photo" alt="" src="assets/photo-02.webp">
@@ -838,29 +967,93 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
 </script>
 
 <script>
-/* Manual test button. Production: replace with the real midnight ignition trigger. */
+/* 120-second TEST by button; actual real-time ignition window (Athens). */
 (()=>{
   const stage=document.getElementById('tm-ignition-stage');
   const dismiss=document.getElementById('tm-ignition-dismiss');
   const testButton=document.getElementById('tm-ignition-test');
-  if(!stage||!dismiss||!testButton)return;
-  let priorFocus=null;
-  const activate=()=>{
-    priorFocus=document.activeElement;
-    stage.hidden=false;
-    document.body.style.overflow='hidden';
-    dismiss.focus();
+  const scene=document.getElementById('tm-scene');
+  const clock=document.getElementById('tm-scene-clock');
+  const left=document.getElementById('tm-scene-left');
+  const status=document.getElementById('tm-scene-status');
+  const bar=document.getElementById('tm-scene-bar');
+  if(!stage||!dismiss||!testButton||!scene)return;
+  const stories=document.getElementById('stigmes');
+  const toggleStories=document.getElementById('tm-ignite-stories-toggle');
+  const closeStories=document.getElementById('tm-stories-sheet-close');
+  const setStoriesOpen=(open)=>{
+    if(!stories||!toggleStories)return;
+    stories.hidden=!open;toggleStories.hidden=open;
+    toggleStories.setAttribute('aria-expanded',String(open));
+    if(open)closeStories?.focus();else toggleStories.focus();
   };
-  const deactivate=()=>{
-    stage.hidden=true;
-    document.body.style.overflow='';
-    if(priorFocus?.focus)priorFocus.focus();
-  };
+  toggleStories?.addEventListener('click',()=>setStoriesOpen(true));
+  closeStories?.addEventListener('click',()=>setStoriesOpen(false));
+  const ignition=new Date('2026-12-24T00:00:00+02:00').getTime();
+  const finish=new Date('2026-12-24T18:00:00+02:00').getTime();
+  let demo=false,startedAt=0,raf=0,priorFocus=null,closedReal=false;
+  const clamp=(n)=>Math.min(1,Math.max(0,n));
+  function update(p){
+    p=clamp(p);
+    // The full-screen landscape evolves continuously from midnight to 18:00.
+    const palette=[
+      [0,['#030716','#1b1525','#39201e']],
+      [.23,['#071022','#34283c','#613527']],
+      [.37,['#594866','#cf8067','#f7a16b']],
+      [.51,['#78add5','#bbd5e0','#eed2a0']],
+      [.76,['#549bce','#a6cde2','#edc99d']],
+      [1,['#6076a1','#d1a183','#eeb26f']]
+    ];
+    function hexToRgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+    function mix(a,b,t){const x=hexToRgb(a),y=hexToRgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+    let start=palette[0],end=palette[palette.length-1];
+    for(let i=0;i<palette.length-1;i++){if(p>=palette[i][0]&&p<=palette[i+1][0]){start=palette[i];end=palette[i+1];break;}}
+    const t=clamp((p-start[0])/(end[0]-start[0]||1));
+    ['--sky-top','--sky-mid','--sky-bottom'].forEach((key,i)=>scene.style.setProperty(key,mix(start[1][i],end[1][i],t)));
+    const daylight=clamp((p-.28)/.25);
+    scene.style.setProperty('--daylight',daylight.toFixed(3));
+    // Fire stays huge at midnight, shrinks through dawn, survives as embers until 18:00.
+    const fireScale=p<.28?1-p*.6:p<.6?.832-(p-.28)*1.35:Math.max(.10,.40-(p-.6)*.75);
+    scene.style.setProperty('--fire-scale',Math.max(.10,fireScale).toFixed(3));
+    // People actually walk away one at a time; the last leaves before dawn.
+    const people=scene.querySelectorAll('.tm-person');
+    people.forEach((person,i)=>{
+      const departure=.10+(i/Math.max(1,people.length-1))*.32;
+      const walking=clamp((p-departure)/.105);
+      const dir=i%2===0?-1:1;
+      person.style.transform=`translateX(${(walking*dir*170).toFixed(1)}vw) scale(${person.style.getPropertyValue('--person-scale')||1})`;
+      person.style.opacity=String(1-clamp((walking-.18)/.82));
+    });
+    const totalMinutes=Math.round(p*18*60);
+    const hr=Math.floor(totalMinutes/60),min=totalMinutes%60;
+    clock.textContent=String(hr).padStart(2,'0')+':'+String(min).padStart(2,'0')+' · '+(p<.28?'Νύχτα':p<.51?'Χαράζει':p<.80?'Πρωί / Μεσημέρι':'Απόγευμα');
+    const remaining=Math.max(0,Math.ceil((1-p)*120));
+    left.textContent=demo?`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')} TEST`:'24 Δεκ · έως 18:00';
+    bar.style.width=(p*100).toFixed(2)+'%';
+    status.textContent=p<.25?'🔥 Η μεγάλη φωτιά καίει! Ο κόσμος γιορτάζει.':p<.49?'🌅 Ο κόσμος φεύγει σιγά σιγά. Χαράζει...':p<.78?'☀️ Ξημέρωσε. Έμεινε μόνο η φωτιά, που μικραίνει.':p<1?'🌇 Απόγευμα. Η φωτιά σβήνει σιγά σιγά.':'✨ 18:00 — Έμειναν τα τελευταία κάρβουνα.';
+  }
+  function activate(isDemo){
+    cancelAnimationFrame(raf);
+    demo=isDemo;startedAt=performance.now();priorFocus=document.activeElement;
+    if(stories&&toggleStories){stories.hidden=true;toggleStories.hidden=false;toggleStories.setAttribute('aria-expanded','false');}
+    stage.hidden=false;document.body.style.overflow='hidden';
+    stage.scrollTop=0;dismiss.focus();frame();
+  }
+  function deactivate(){cancelAnimationFrame(raf);stage.hidden=true;document.body.style.overflow='';if(!demo)closedReal=true;if(priorFocus?.focus)priorFocus.focus();}
+  function frame(){
+    if(stage.hidden)return;
+    let p=demo?(performance.now()-startedAt)/120000:(Date.now()-ignition)/(finish-ignition);
+    update(p);
+    if(demo&&p>=1){status.textContent='✨ Το τεστ των 120 δευτερολέπτων ολοκληρώθηκε. Μπορείς να το ξαναπατήσεις.';return;}
+    if(!demo&&Date.now()>=finish){deactivate();return;}
+    raf=requestAnimationFrame(frame);
+  }
   dismiss.addEventListener('click',deactivate);
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!stage.hidden&&document.getElementById('tm-story-modal')?.hidden)deactivate();
-  });
-  testButton.addEventListener('click',activate);
+  testButton.addEventListener('click',()=>activate(true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!stage.hidden&&document.getElementById('tm-story-modal')?.hidden){if(stories&&!stories.hidden)setStoriesOpen(false);else deactivate();}});
+  // Refreshes or opening the page during the real event pick up correct progress.
+  function checkReal(){if(!closedReal&&stage.hidden&&Date.now()>=ignition&&Date.now()<finish)activate(false);}
+  checkReal();setInterval(checkReal,10000);
 })();
 /* Tsekouri Stories preview: no upload API is called. */
 (()=>{
@@ -901,7 +1094,43 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
   next.addEventListener('click',()=>{if(index===data.length-1)hide();else show(index+1);});
   modal.addEventListener('click',e=>{if(e.target===modal)hide();});
   document.addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')hide();else if(e.key==='ArrowRight')show(index+1);else if(e.key==='ArrowLeft')show(index-1);});
-  if(info&&status)info.addEventListener('click',()=>{status.textContent='📸 Η αποστολή φωτογραφιών θα ενεργοποιηθεί αφού ολοκληρωθούν οι έλεγχοι ασφαλείας.';});
+  
+})();
+
+/* Upload form: prepared UI. Server must explicitly enable uploads after security checks. */
+(()=>{
+ const panel=document.getElementById('tm-upload-modal');
+ const form=document.getElementById('tm-upload-form');
+ const file=document.getElementById('tm-upload-photo');
+ const output=document.getElementById('tm-upload-result');
+ const submit=document.getElementById('tm-upload-submit');
+ const close=document.getElementById('tm-upload-close');
+ if(!panel||!form)return;
+ let lastFocus=null;
+ const endpoint='https://jmgrizqqmtjjqbqribft.supabase.co/functions/v1/tsekouri-upload';
+ function open(){lastFocus=document.activeElement;panel.hidden=false;output.textContent='Επίλεξε φωτογραφία για αποστολή όταν ενεργοποιηθεί η υπηρεσία.';close.focus();}
+ function hide(){panel.hidden=true;lastFocus?.focus?.();}
+ document.querySelectorAll('[data-tm-upload]').forEach(x=>x.addEventListener('click',open));
+ close.addEventListener('click',hide);
+ panel.addEventListener('click',event=>{if(event.target===panel)hide();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)hide();});
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const photo=file.files?.[0];
+  if(!photo||!['image/jpeg','image/png'].includes(photo.type)||photo.size>5*1024*1024||photo.size===0){output.textContent='Επίλεξε JPEG ή PNG έως 5 MB.';return;}
+  if(!document.getElementById('tm-upload-agree').checked)return;
+  submit.disabled=true;output.textContent='Έλεγχος αποστολής…';
+  try{
+   let browserId=localStorage.getItem('tm_story_browser_id');
+   if(!browserId){browserId=crypto.randomUUID();localStorage.setItem('tm_story_browser_id',browserId);}
+   const body=new FormData();body.append('photo',photo);body.append('browser_id',browserId);
+   const response=await fetch(endpoint,{method:'POST',body});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok){output.textContent=response.status===503?'Οι αποστολές δεν έχουν ανοίξει ακόμη.':response.status===409?'Έχεις ήδη μοιραστεί τη στιγμή σου! ❤️':'Η αποστολή δεν ολοκληρώθηκε ('+response.status+').';return;}
+   output.textContent='Η φωτογραφία στάλθηκε! 🔥❤️';form.reset();
+  }catch{output.textContent='Δεν έγινε σύνδεση με την υπηρεσία. Δοκίμασε αργότερα.';}
+  finally{submit.disabled=false;}
+ });
 })();
 </script>
 </body></html>
