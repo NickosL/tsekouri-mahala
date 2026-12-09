@@ -1022,7 +1022,7 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
   const testFinish=Date.parse('2026-12-10T18:00:00+02:00');
   const realIgnition=Date.parse('2026-12-24T00:00:00+02:00');
   const realFinish=Date.parse('2026-12-24T18:00:00+02:00');
-  let demo=false,startedAt=0,raf=0,priorFocus=null,closedWindow='';
+  let demo=false,startedAt=0,raf=0,priorFocus=null;
   function activeWindow(){
     const n=Date.now();
     if(n>=testIgnition&&n<testFinish)return {start:testIgnition,end:testFinish,label:'10 Δεκ · έως 18:00 · ΔΟΚΙΜΗ',id:'test'};
@@ -1074,9 +1074,19 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
     demo=isDemo;startedAt=performance.now();priorFocus=document.activeElement;
     if(stories&&toggleStories){stories.hidden=true;toggleStories.hidden=false;toggleStories.setAttribute('aria-expanded','false');}
     stage.hidden=false;document.body.style.overflow='hidden';
-    stage.scrollTop=0;dismiss.focus();frame();
+    // Scheduled event is the only site view: no close button or Escape exit.
+    dismiss.style.display=isDemo?'':'none';
+    stage.scrollTop=0;
+    if(isDemo)dismiss.focus();else dismiss.blur();
+    frame();
   }
-  function deactivate(){cancelAnimationFrame(raf);stage.hidden=true;document.body.style.overflow='';if(!demo)closedWindow=activeWindow()?.id||'';if(priorFocus?.focus)priorFocus.focus();}
+  function deactivate(){
+    // A scheduled scene cannot be dismissed before its programmed end.
+    if(!demo&&activeWindow())return;
+    cancelAnimationFrame(raf);stage.hidden=true;document.body.style.overflow='';
+    dismiss.style.display='';
+    if(priorFocus?.focus)priorFocus.focus();
+  }
   function frame(){
     if(stage.hidden)return;
     const win=activeWindow();
@@ -1087,13 +1097,18 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
     if(!demo&&Date.now()>=win.end){deactivate();return;}
     raf=requestAnimationFrame(frame);
   }
-  dismiss.addEventListener('click',deactivate);
-  testButton.addEventListener('click',()=>activate(true));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!stage.hidden&&document.getElementById('tm-story-modal')?.hidden){if(stories&&!stories.hidden)setStoriesOpen(false);else deactivate();}});
-  // Refreshes or opening the page during the real event pick up correct progress.
+  dismiss.addEventListener('click',()=>{if(demo)deactivate();});
+  testButton.addEventListener('click',()=>{if(!activeWindow())activate(true);});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!stage.hidden&&document.getElementById('tm-story-modal')?.hidden){
+      if(stories&&!stories.hidden)setStoriesOpen(false);
+      else if(demo)deactivate();
+    }
+  });
+  // A refresh, a new tab, or the start of the scheduled window opens the locked scene.
   function checkReal(){
     const win=activeWindow();
-    if(win&&closedWindow!==win.id&&stage.hidden)activate(false);
+    if(win&&(stage.hidden||demo))activate(false);
   }
   checkReal();setInterval(checkReal,10000);
 })();
