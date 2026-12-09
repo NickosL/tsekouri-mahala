@@ -1055,13 +1055,14 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
   function checkReal(){if(!closedReal&&stage.hidden&&Date.now()>=ignition&&Date.now()<finish)activate(false);}
   checkReal();setInterval(checkReal,10000);
 })();
-/* Tsekouri Stories preview: no upload API is called. */
+/* Tsekouri Stories: live feed when available, clearly labelled preview otherwise. */
 (()=>{
-  const data=[
+  const demo=[
     {src:'assets/photo-02.webp',label:'🔥 Η φωτιά μας'},
     {src:'assets/photo-03.webp',label:'❤️ Η παρέα'},
     {src:'assets/photo-04.webp',label:'✨ Η μεγάλη νύχτα'}
   ];
+  const endpoint='https://jmgrizqqmtjjqbqribft.supabase.co/functions/v1/tsekouri-stories-feed';
   const modal=document.getElementById('tm-story-modal');
   const photo=document.getElementById('tm-story-photo');
   const caption=document.getElementById('tm-story-caption');
@@ -1069,32 +1070,93 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
   const close=document.getElementById('tm-story-close');
   const previous=document.getElementById('tm-story-prev');
   const next=document.getElementById('tm-story-next');
-  const info=document.getElementById('tm-stories-upload-info');
+  const grid=document.querySelector('#stigmes .tm-stories-grid');
+  const peek=document.querySelector('.tm-stories-peek');
+  const toggle=document.getElementById('tm-ignite-stories-toggle');
+  const uploadAction=peek?.querySelector('[data-tm-upload]');
   const status=document.getElementById('tm-stories-status');
-  if(!modal||!photo||!caption||!progress||!close||!previous||!next)return;
-  let index=0, timer=null, priorFocus=null;
+  const note=document.querySelector('#stigmes .note');
+  const top=document.querySelector('.tm-story-top');
+  if(!modal||!photo||!caption||!progress||!close||!previous||!next||!grid||!peek)return;
+  let data=demo,live=false,index=0,timer=null,priorFocus=null,fetching=null;
+  const label=i=>live?'📸 Στιγμή επισκέπτη '+(i+1):demo[i]?.label||'Στιγμή';
+  function updateTiles(){
+    grid.replaceChildren();
+    peek.querySelectorAll('button[data-tm-story]').forEach(x=>x.remove());
+    data.forEach((item,i)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='tm-story-tile';button.dataset.tmStory=String(i);
+      button.setAttribute('aria-label','Προβολή Story '+(i+1));
+      const img=document.createElement('img');img.src=item.src;img.alt=label(i);img.loading='lazy';
+      const text=document.createElement('span');text.textContent=label(i);
+      button.append(img,text);grid.append(button);
+      if(i<3){
+        const thumb=document.createElement('button');thumb.type='button';thumb.dataset.tmStory=String(i);
+        thumb.setAttribute('aria-label','Άνοιγμα Story '+(i+1));
+        const thumbImg=document.createElement('img');thumbImg.src=item.src;thumbImg.alt=label(i);
+        thumb.append(thumbImg);peek.insertBefore(thumb,toggle||uploadAction||null);
+      }
+    });
+    if(status)status.textContent=live?'📸 Προβάλλονται οι φωτογραφίες των τελευταίων 24 ωρών.':'Προεπισκόπηση με φωτογραφίες της ομάδας — δεν υπάρχουν ακόμη διαθέσιμα ζωντανά Stories.';
+    if(note)note.textContent=live?'Οι φωτογραφίες εμφανίζονται για 24 ώρες από την αποστολή τους.':'Αυτές είναι δοκιμαστικές φωτογραφίες. Μόλις σταλούν πραγματικές, θα εμφανίζονται εδώ.';
+    if(top)top.textContent=live?'🔥 Τσεκούρι Μαχαλά · Οι στιγμές σας':'🔥 Τσεκούρι Μαχαλά · Προεπισκόπηση';
+    grid.setAttribute('aria-label',live?'Stories επισκεπτών':'Δοκιμαστική προεπισκόπηση Stories');
+  }
+  async function refresh(){
+    if(fetching)return fetching;
+    fetching=(async()=>{
+      try{
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),9000);
+        let res;
+        try{res=await fetch(endpoint,{method:'GET',cache:'no-store',signal:controller.signal});}
+        finally{clearTimeout(timeout);}
+        if(!res.ok)throw Error('Feed unavailable');
+        const payload=await res.json();
+        if(!Array.isArray(payload.stories))throw Error('Invalid feed');
+        const valid=payload.stories.filter(x=>x&&typeof x.url==='string'&&x.url.startsWith('https://')&&typeof x.id==='string');
+        const nextData=valid.map((x,i)=>({src:x.url,label:'📸 Στιγμή επισκέπτη '+(i+1),id:x.id}));
+        const changed=JSON.stringify(data.map(x=>[x.id,x.src]))!==JSON.stringify(nextData.map(x=>[x.id,x.src]));
+        live=nextData.length>0;
+        data=live?nextData:demo;
+        if(changed||!live)updateTiles();
+        if(!modal.hidden&&changed)show(Math.min(index,data.length-1));
+      }catch(err){
+        // Keep the existing preview/photos, never expose private storage details.
+        if(status&&!live)status.textContent='Δεν φορτώθηκαν ακόμη ζωντανά Stories. Προβάλλεται η δοκιμή.';
+      }
+    })();
+    try{await fetching;}finally{fetching=null;}
+  }
   function stop(){if(timer!==null){clearTimeout(timer);timer=null;}}
   function show(n){
     stop();index=(n+data.length)%data.length;
-    photo.src=data[index].src;photo.alt=data[index].label;caption.textContent=data[index].label;
+    photo.src=data[index].src;photo.alt=label(index);caption.textContent=label(index);
     progress.replaceChildren();
     data.forEach((_,i)=>{
       const rail=document.createElement('i');const bar=document.createElement('b');rail.append(bar);
       if(i<index)rail.className='done';
-      if(i===index){bar.animate([{width:'0%'},{width:'100%'}],{duration:5000,fill:'forwards'});}
+      if(i===index)bar.animate([{width:'0%'},{width:'100%'}],{duration:5000,fill:'forwards'});
       progress.append(rail);
     });
     timer=setTimeout(()=>{if(index===data.length-1)hide();else show(index+1);},5000);
   }
-  function open(n){priorFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';show(n);close.focus();}
+  function open(n){priorFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';show(n);close.focus();refresh();}
   function hide(){stop();modal.hidden=true;document.body.style.overflow=document.getElementById('tm-ignition-stage')?.hidden?'':'hidden';if(priorFocus?.focus)priorFocus.focus();}
-  document.querySelectorAll('[data-tm-story]').forEach(button=>button.addEventListener('click',()=>open(Number(button.dataset.tmStory))));
+  document.addEventListener('click',e=>{
+    const button=e.target.closest?.('[data-tm-story]');
+    if(button&&(!modal.contains(button)))open(Number(button.dataset.tmStory)||0);
+  });
   close.addEventListener('click',hide);
   previous.addEventListener('click',()=>show(index-1));
   next.addEventListener('click',()=>{if(index===data.length-1)hide();else show(index+1);});
   modal.addEventListener('click',e=>{if(e.target===modal)hide();});
   document.addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')hide();else if(e.key==='ArrowRight')show(index+1);else if(e.key==='ArrowLeft')show(index-1);});
-  
+  updateTiles();refresh();
+  setInterval(()=>{
+    const stage=document.getElementById('tm-ignition-stage');
+    if(!stage?.hidden)refresh();
+  },45000);
 })();
 
 /* Upload form: prepared UI. Server must explicitly enable uploads after security checks. */
