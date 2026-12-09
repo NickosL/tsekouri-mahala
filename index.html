@@ -333,6 +333,38 @@ html{scroll-padding-top:92px}
  .program-share-btn{min-height:44px}
  .own-story-actions button,.own-story-actions a{min-height:44px}
 }
+
+/* ΜΟΝΟ ΤΟΠΙΚΗ ΔΟΚΙΜΗ: ολόκληρη η σελίδα γίνεται μία νυχτερινή φωτιά. */
+#fire-demo-launch {position:fixed;right:13px;bottom:15px;z-index:9995;color:#fff4e8;background:#5c2712;border:1px solid #ff9a50;box-shadow:0 6px 22px #000b;border-radius:20px;padding:12px 16px;font:750 13px system-ui;cursor:pointer}
+#fire-scene {position:fixed;inset:0;z-index:9999;background:#080b17;color:#fff;overflow:hidden;isolation:isolate;display:none}
+#fire-scene.active{display:block}
+#fire-scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fire-scene .fire-caption{position:absolute;z-index:2;left:0;right:0;top:7vh;text-align:center;padding:0 18px;pointer-events:none;text-shadow:0 3px 20px #000,0 2px 6px #000}
+#fire-scene .fire-caption h2{display:inline-block;background:linear-gradient(90deg,rgba(16,12,16,.68),rgba(17,12,16,.28));border:1px solid rgba(255,155,74,.35);border-radius:16px;padding:8px 18px;font-size:clamp(23px,5vw,47px);font-weight:950;letter-spacing:.07em;margin:0 0 7px;color:#ffe8ca}
+#fire-scene .fire-caption p{font-size:clamp(12px,2.4vw,16px);font-weight:650;letter-spacing:.035em;margin:0;color:#ffbd80}
+#fire-scene .fire-caption .fire-wishes{font-size:clamp(17px,3vw,27px);font-weight:850;line-height:1.28;margin:5px auto 10px;max-width:780px;color:#ffe1b3;text-shadow:0 2px 12px #000,0 0 25px #f4733550}
+#fire-scene .fire-caption h2{border-color:rgba(255,155,74,.5)}
+
+/* Responsive, balanced holiday greeting without awkward line breaks. */
+#fire-scene .fire-caption{top:clamp(72px,10vh,125px);padding:0 12px}
+#fire-scene .fire-message{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(840px,calc(100vw - 32px));margin-inline:auto;padding:clamp(14px,2.4vw,25px) clamp(12px,3vw,30px);box-sizing:border-box;border:1px solid rgba(255,164,92,.42);border-radius:24px;background:linear-gradient(145deg,rgba(8,12,25,.86),rgba(21,15,23,.64));box-shadow:0 16px 46px #0005,0 0 42px #f86a1422;backdrop-filter:blur(5px)}
+#fire-scene .fire-caption .fire-message h2{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;font-size:clamp(22px,4.4vw,45px);line-height:1.1;letter-spacing:.015em;text-wrap:balance;color:#ffddac;text-shadow:0 2px 13px #0009}
+#fire-scene .fire-caption .fire-message .fire-wishes{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;max-width:none;margin:0;font-size:inherit;line-height:1.18;letter-spacing:0;text-wrap:balance}
+#fire-scene .fire-wishes span{display:block;text-wrap:balance;max-width:100%}
+#fire-scene .fire-wishes .wish-intro{font-size:clamp(14px,2vw,20px);font-weight:550;color:#f6dbbf}
+#fire-scene .fire-wishes .wish-main{font-size:clamp(19px,3.8vw,38px);font-weight:900;color:#fff4d8;line-height:1.13}
+#fire-scene .fire-wishes .wish-ending{font-size:clamp(14px,2.8vw,26px);font-weight:800;color:#ffd69d;line-height:1.2}
+#fire-scene .fire-caption #fire-phase{margin:12px auto 0;font-size:clamp(12px,1.8vw,16px);color:#ffc99a}
+@media(max-width:560px){#fire-scene .fire-caption{top:clamp(64px,12vh,106px);padding:0 8px}#fire-scene .fire-message{width:calc(100vw - 20px);gap:7px;border-radius:18px;padding:15px 10px}#fire-scene .fire-caption .fire-message h2{font-size:clamp(20px,6.1vw,30px)}#fire-scene .fire-wishes .wish-main{font-size:clamp(20px,6.1vw,30px)}#fire-scene .fire-wishes .wish-ending{font-size:clamp(14px,4.3vw,21px)}}
+@media(max-height:500px){#fire-scene .fire-caption{top:48px}#fire-scene .fire-message{padding:9px 14px;gap:3px}#fire-scene .fire-caption .fire-message h2{font-size:clamp(17px,3vw,28px)}#fire-scene .fire-wishes .wish-main{font-size:clamp(17px,3vw,28px)}}
+
+#fire-scene .fire-progress{position:absolute;z-index:2;bottom:18px;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 34px));text-align:center;color:#ffddbe;font:600 12px system-ui;text-shadow:0 2px 8px #000}
+#fire-scene .fire-track{width:100%;height:4px;margin-top:8px;background:#ffffff35;border-radius:9px;overflow:hidden}
+#fire-scene .fire-fill{height:100%;width:0;background:#ff8b38;transition:width .25s linear}
+#fire-scene .fire-tools{z-index:3;position:absolute;top:13px;right:13px;display:flex;gap:8px}
+#fire-scene .fire-tools button{border:1px solid #ffffff50;background:#111320b9;color:#fff;border-radius:22px;padding:8px 11px;font:650 12px system-ui;cursor:pointer}
+body.fire-lock{overflow:hidden!important}
+@media (max-width:560px){#fire-scene .fire-caption{top:12vh}#fire-scene .fire-tools{top:auto;bottom:63px}#fire-demo-launch{font-size:12px;padding:11px}}
 </style><meta content="#0e0d0c" name="theme-color"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="#100d0b" name="theme-color"/><meta content="website" property="og:type"/><meta content="el_GR" property="og:locale"/><meta content="Τσεκούρι Μαχαλά" property="og:site_name"/><meta content="Τσεκούρι Μαχαλά – Φωτιές Φλώρινας 2026" property="og:title"/><meta content="Τσεκούρι Μαχαλά, Φλώρινα: το έθιμο με τις Φωτιές στις 23 Δεκεμβρίου. Πρόγραμμα 2026, φωτογραφίες της ομάδας, χάρτης και πληροφορίες. Florina Christmas Bonfires." property="og:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="index,follow,max-image-preview:large" name="googlebot"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Τσεκούρι Μαχαλά", "alternateName": ["Tsekouri Mahala", "Tsekouri Maxala"], "description": "Ομάδα της φωτιάς Τσεκούρι Μαχαλά στο χριστουγεννιάτικο έθιμο Φωτιές της Φλώρινας. Florina Christmas bonfires tradition.", "areaServed": {"@type": "City", "name": "Φλώρινα / Florina"}}</script><style>
 /* Sponsor menu refinements */
 .navlinks{gap:15px}.navlinks a{font-size:12px}.navlinks a[href="#chorigoi"]{color:#ffb178;font-weight:850}.sponsor-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.sponsor-bottom .btn{white-space:nowrap}
@@ -746,6 +778,253 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
  nav.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{nav.open=false;}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')nav.open=false;});
  document.addEventListener('click',e=>{if(nav.open&&!nav.contains(e.target))nav.open=false;});
+})();
+</script>
+
+<button type="button" id="fire-demo-launch" aria-label="Δες τη δοκιμή φωτιάς">🔥 Δες όλη τη νύχτα σε 60″</button>
+<section id="fire-scene" role="dialog" aria-modal="true" aria-label="Η μεγάλη φωτιά του Τσεκούρι Μαχαλά" aria-hidden="true">
+ <canvas id="fire-canvas"></canvas>
+ <div class="fire-caption"><div class="fire-message"><h2>Το Τσεκούρι Μαχαλά</h2><p class="fire-wishes"><span class="wish-intro">σας εύχεται</span><span class="wish-main">Καλά Χριστούγεννα</span><span class="wish-ending">και Ευτυχισμένο το Νέο Έτος!</span></p></div><p id="fire-phase">Η μεγάλη φωτιά άναψε!</p></div>
+ <div class="fire-tools"><button type="button" id="fire-fast">↻ Επανάληψη 60″</button><button type="button" id="fire-close">✕ Κανονική σελίδα</button></div></div>
+</section>
+
+<script>
+/* ΔΟΚΙΜΗ — σε 60 δευτερόλεπτα βλέπεις την πορεία 00:00–18:00.
+   Κανονικό χρονοδιάγραμμα: 24/12/2026 00:00–18:00, ώρα Ελλάδας.
+   Η ενεργοποίηση του πραγματικού χρονοδιαγράμματος είναι κλειστή σε αυτό το δοκιμαστικό αρχείο. */
+(()=>{
+  const realStart=Date.parse('2026-12-24T00:00:00+02:00');
+  const realEnd=Date.parse('2026-12-24T18:00:00+02:00');
+  const realDuration=realEnd-realStart;
+  const DEMO_MS=60000;
+  const ENABLE_REAL_SCHEDULE=false; // ΠΡΟΣΟΧΗ: τοπική δοκιμή, όχι τελικό site
+  const scene=document.getElementById('fire-scene');
+  const launch=document.getElementById('fire-demo-launch');
+  const close=document.getElementById('fire-close');
+  const fast=document.getElementById('fire-fast');
+  const phase=document.getElementById('fire-phase');
+  const progress={set textContent(v){}};
+  const fill={style:{width:''}};
+  const canvas=document.getElementById('fire-canvas');
+  const ctx=canvas.getContext('2d',{alpha:false});
+  let W=0,H=0,dpr=1, active=false, mode='demo',demoStart=0,previousFocus=null;
+  let embers=[],rockets=[],stars=[];let lastRocket=0,raf=0,hideReal=false;
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+  const mix=(a,b,p)=>a+(b-a)*p;
+  function color(a,b,p){return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],p))).join(',')})`;}
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=Array.from({length:Math.min(115,Math.round(W*H/7000))},()=>({x:Math.random()*W,y:Math.random()*H*.67,s:rand(.4,1.6),a:rand(.3,.85)}));
+  }
+  window.addEventListener('resize',resize,{passive:true});resize();
+  function ignite(simulated=true){
+    if(!active) previousFocus=document.activeElement;
+    cancelAnimationFrame(raf);
+    mode=simulated?'demo':'clock';
+    if(simulated)demoStart=Date.now();
+    active=true;scene.classList.add('active');scene.setAttribute('aria-hidden','false');
+    document.body.classList.add('fire-lock');launch.hidden=true;
+    embers=[];rockets=[];lastRocket=0;
+    close.focus({preventScroll:true});
+    raf=requestAnimationFrame(frame);
+  }
+  function restore(){
+    active=false;cancelAnimationFrame(raf);
+    scene.classList.remove('active');scene.setAttribute('aria-hidden','true');
+    document.body.classList.remove('fire-lock');launch.hidden=false;
+    if(mode==='clock')hideReal=true;
+    if(previousFocus?.focus)previousFocus.focus({preventScroll:true});
+  }
+  function currentProgress(){return mode==='demo'?clamp((Date.now()-demoStart)/DEMO_MS):clamp((Date.now()-realStart)/realDuration);}
+  function firework(x,y){
+    for(let i=0;i<42;i++){
+      let a=Math.PI*2*i/42,sp=rand(.8,2.9),c=['#ffd580','#ffab54','#ff6b45','#b6ddff','#ecb7ff'][Math.floor(Math.random()*5)];
+      rockets.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:rand(40,70),max:70,c});
+    }
+  }
+  function background(t,pct,amount){
+    // Ανατολή 06:00–09:00 (⅓–½ της διαδρομής). Πρωί ως 12:00.
+    const dawn=ease((pct-.31)/.22),day=ease((pct-.42)/.24);
+    let g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,color([7,13,35],[96,167,229],day));
+    g.addColorStop(.58,color([21,17,36],[189,222,247],day));
+    g.addColorStop(1,color([35,18,17],[227,218,190],day));
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // Πορτοκαλί ορίζοντας, που φωτίζει πριν από την ανατολή.
+    if(dawn>0){
+      const sunrise=ctx.createRadialGradient(W*.75,H*.68,0,W*.75,H*.68,W*.78);
+      sunrise.addColorStop(0,`rgba(255,195,103,${.35*dawn*(1-day*.6)})`);
+      sunrise.addColorStop(1,'rgba(255,174,92,0)');
+      ctx.fillStyle=sunrise;ctx.fillRect(0,0,W,H);
+    }
+    for(const s of stars){
+      ctx.globalAlpha=s.a*(1-dawn)*(.78+.22*Math.sin(t*.001+s.x));
+      ctx.fillStyle='#ffeccf';ctx.beginPath();ctx.arc(s.x,s.y,s.s,0,Math.PI*2);ctx.fill();
+    }ctx.globalAlpha=1;
+    // Ο ήλιος ανατέλλει στον ορίζοντα
+    if(dawn>.12){
+      const sx=W*.77,sy=H*mix(.83,.27,day);
+      ctx.save();ctx.globalAlpha=dawn*.85;
+      const halo=ctx.createRadialGradient(sx,sy,0,sx,sy,Math.min(W,H)*.25);
+      halo.addColorStop(0,'rgba(255,248,203,.58)');halo.addColorStop(1,'rgba(255,240,193,0)');
+      ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+      ctx.beginPath();ctx.arc(sx,sy,Math.max(13,Math.min(W,H)*.037),0,Math.PI*2);
+      ctx.fillStyle='#fff5cd';ctx.fill();ctx.restore();
+    }
+    // Βουνά και έδαφος αλλάζουν από σκοτεινά σε φωτισμένα.
+    ctx.fillStyle=color([12,16,25],[105,137,135],day*.85);
+    ctx.beginPath();ctx.moveTo(0,H*.76);
+    for(let x=0;x<=W+20;x+=20)ctx.lineTo(x,H*(.71+.035*Math.sin(x*.008)+.015*Math.sin(x*.028)));
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+    let ground=ctx.createLinearGradient(0,H*.76,0,H);
+    ground.addColorStop(0,color([13,14,19],[91,89,72],day));
+    ground.addColorStop(1,color([22,13,10],[85,79,67],day));
+    ctx.fillStyle=ground;ctx.fillRect(0,H*.79,W,H*.21);
+    let glow=ctx.createRadialGradient(W/2,H*.83,0,W/2,H*.83,Math.min(W*.54,H*.55));
+    glow.addColorStop(0,`rgba(255,87,10,${.33*amount})`);
+    glow.addColorStop(.35,`rgba(240,55,3,${.14*amount})`);
+    glow.addColorStop(1,'rgba(200,20,0,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,H*.3,W,H*.7);
+  }
+  // Πυκνή συγκέντρωση στην αρχή, σταδιακά αποχωρούν: 5 στις 06:00, κανείς στις 09:00.
+  const crowd=Array.from({length:76},(_,i)=>({
+    side:i%2===0?-1:1,
+    rank:Math.floor(i/2),
+    scale:.75+((i*7)%9)/22,
+    scarf:i%4===0,
+    cap:i%3===0
+  }));
+  function crowdCount(hour){
+    if(hour>=9)return 0;
+    if(hour<=6)return Math.max(5,Math.round(76-71*hour/6));
+    return Math.max(0,Math.ceil(5*(9-hour)/3));
+  }
+  function drawCrowd(t,pct){
+    const hour=pct*18;
+    const count=crowdCount(hour);
+    if(!count)return;
+    const daylight=ease((pct-.35)/.2);
+    const base=H*.82;
+    // Στο κινητό σχηματίζουμε πυκνή αλλά καθαρή συγκέντρωση σε σειρές.
+    const compact=W<600;
+    const unit=compact?Math.max(7,Math.min(11,W*.026)):Math.max(12,Math.min(23,W*.022));
+    const perSide=compact?10:13;
+    for(let i=0;i<count;i++){
+      const p=crowd[i];
+      const rank=p.rank;
+      const ring=Math.floor(rank/perSide);
+      const slot=rank%perSide;
+      const side=p.side;
+      // Οι πρώτες φιγούρες κοντά στη φωτιά, οι επόμενες σε περισσότερες σειρές.
+      const spread=compact?W*.19:Math.max(W*.16,unit*6);
+      const spacing=compact?unit*.74:unit*.76;
+      const x=W/2+side*(spread+slot*spacing+ring*unit*.12);
+      if(x<unit*.28||x>W-unit*.28)continue;
+      const y=base+ring*unit*.78+(slot%3)*unit*.12;
+      const s=p.scale*unit*(1-ring*.065);
+      const sway=Math.sin(t*.0016+i*1.6)*s*.035;
+      ctx.save();ctx.translate(x+sway,y);ctx.scale(s/18,s/18);
+      ctx.fillStyle=`rgba(0,0,0,${.35-daylight*.12})`;
+      ctx.beginPath();ctx.ellipse(0,0,7,2.1,0,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=daylight>.5?'#343d42':'#111722';ctx.lineWidth=3.5;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(-2,-8);ctx.lineTo(-3.2,0);ctx.moveTo(2,-8);ctx.lineTo(3.2,0);ctx.stroke();
+      ctx.fillStyle=['#202a34','#30333b','#303038','#293039','#383036'][i%5];
+      ctx.beginPath();ctx.moveTo(-4,-19);ctx.quadraticCurveTo(-7,-16,-6.5,-8);
+      ctx.lineTo(6.5,-8);ctx.quadraticCurveTo(7,-16,4,-19);ctx.closePath();ctx.fill();
+      ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=3.8;
+      ctx.beginPath();ctx.moveTo(-5,-17);ctx.lineTo(-8,-11);ctx.moveTo(5,-17);ctx.lineTo(8,-11);ctx.stroke();
+      ctx.fillStyle=daylight>.5?'#a37d64':'#835f4b';ctx.beginPath();ctx.arc(0,-22.3,3.8,0,Math.PI*2);ctx.fill();
+      if(p.cap){ctx.fillStyle='#192330';ctx.beginPath();ctx.arc(0,-24.4,4,Math.PI,0);ctx.fill();}
+      if(p.scarf){ctx.fillStyle='#aa4c32';ctx.fillRect(-4,-19,8,2.7);}
+      ctx.fillStyle=`rgba(255,132,52,${.1*(1-daylight)+.025})`;
+      ctx.beginPath();ctx.ellipse(-side*2,-16,3,7,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+  }
+  function drawFire(t,amount){
+    let size=Math.max(.16,amount),baseX=W*.5,baseY=H*.81;
+    let height=Math.min(H*.52,W*.72)*size,width=Math.min(W*.39,H*.46)*(.33+.67*size);
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(let i=0;i<42;i++){
+      let u=i/42,xx=(u-.5)*width*1.6;
+      let wobble=Math.sin(t*.003+i*2.7)*width*.09;
+      let h=height*(.45+.56*(1-Math.abs(u-.5)*1.5))*(.84+.16*Math.sin(t*.004+i));
+      let mid=baseX+xx+wobble;
+      let c=i%4===0?'rgba(255,240,139,.29)':i%3===0?'rgba(255,120,23,.39)':'rgba(250,55,5,.25)';
+      let grad=ctx.createLinearGradient(mid,baseY,mid,baseY-h);
+      grad.addColorStop(0,'rgba(255,175,35,.83)');grad.addColorStop(.38,c);grad.addColorStop(1,'rgba(240,55,0,0)');
+      ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(mid-width*.075,baseY);
+      ctx.bezierCurveTo(mid-width*.18,baseY-h*.31,mid-width*.045,baseY-h*.68,mid+Math.sin(t*.002+i)*width*.08,baseY-h);
+      ctx.bezierCurveTo(mid+width*.13,baseY-h*.6,mid+width*.14,baseY-h*.2,mid+width*.075,baseY);
+      ctx.closePath();ctx.fill();
+    }
+    let inner=ctx.createRadialGradient(baseX,baseY-height*.12,5,baseX,baseY-height*.15,Math.max(20,width*.43));
+    inner.addColorStop(0,`rgba(255,250,184,${.82*size})`);
+    inner.addColorStop(.45,`rgba(255,135,22,${.63*size})`);
+    inner.addColorStop(1,'rgba(255,30,0,0)');
+    ctx.fillStyle=inner;ctx.fillRect(baseX-width,baseY-height*.8,width*2,height*1.05);ctx.restore();
+    ctx.save();ctx.translate(baseX,baseY);ctx.lineCap='round';
+    for(let i=0;i<6;i++){
+      const a=(-.35+i*.14),l=width*.46;
+      ctx.strokeStyle=i%2?'#553021':'#35251f';ctx.lineWidth=Math.max(7,Math.min(W/40,20))*Math.max(.5,size);
+      ctx.beginPath();ctx.moveTo(-l*Math.cos(a),-l*Math.sin(a)*.35);ctx.lineTo(l*Math.cos(a),l*Math.sin(a)*.35);ctx.stroke();
+      ctx.strokeStyle='#7d4d2b';ctx.lineWidth=2;ctx.stroke();
+    }ctx.restore();
+    const count=Math.round(2+size*5);
+    if(embers.length<140)for(let j=0;j<count;j++)embers.push({x:baseX+rand(-width*.45,width*.45),y:baseY-rand(0,height*.35),vx:rand(-.7,.7),vy:rand(-2.2,-.55),life:rand(25,75),initial:75,r:rand(.6,2.7)});
+    for(let i=embers.length-1;i>=0;i--){
+      let e=embers[i];e.x+=e.vx+Math.sin(t*.002+i)*.15;e.y+=e.vy;e.life--;
+      if(e.life<=0){embers.splice(i,1);continue;}
+      ctx.globalAlpha=e.life/e.initial;ctx.fillStyle=i%3?'#ff8b3c':'#fff3b1';
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);ctx.fill();
+    }ctx.globalAlpha=1;
+  }
+  function frame(t){
+    if(!active)return;
+    const pct=currentProgress();
+    if(pct>=1){restore();return;}
+    // Μεγάλη έως 03:00. Σταδιακά μικραίνει έως 12:00, μετά παραμένει μικρή έως 18:00.
+    const amount=pct<1/6?1:pct<2/3?1-(pct-1/6)/(1/2)*.82:.18;
+    const fireworksFactor=Math.max(0,1-pct/.35);
+    const virtualMinutes=Math.floor(pct*18*60);
+    const hh=String(Math.floor(virtualMinutes/60)).padStart(2,'0');
+    const mm=String(virtualMinutes%60).padStart(2,'0');
+    const virtualTime=`${hh}:${mm}`;
+    if(pct<1/6){phase.textContent='Η μεγάλη φωτιά άναψε!';progress.textContent=`${virtualTime} · Νύχτα με πυροτεχνήματα`;}
+    else if(pct<.37){phase.textContent='Η φωτιά σιγοκαίει μέσα στη νύχτα…';progress.textContent=`${virtualTime} · Η γιορτή συνεχίζεται`;}
+    else if(pct<.56){phase.textContent='Ξημερώνει στη Φλώρινα…';progress.textContent=`${virtualTime} · Ξημέρωμα`;}
+    else if(pct<2/3){phase.textContent='Έμεινε μια μικρή φωτιά…';progress.textContent=`${virtualTime} · Πρωινό`;}
+    else{phase.textContent='Οι τελευταίες φλόγες σιγοκαίνε…';progress.textContent=`${virtualTime} · Επιστροφή στις 18:00`;}
+    fill.style.width=(pct*100).toFixed(2)+'%';
+    background(t,pct,amount);
+    if(t-lastRocket>Math.max(450,1700-(fireworksFactor*850))&&fireworksFactor>.15){
+      lastRocket=t;firework(rand(W*.12,W*.88),rand(H*.21,H*.50));
+    }
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    for(let i=rockets.length-1;i>=0;i--){
+      let p=rockets[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.996;p.life--;
+      if(p.life<=0){rockets.splice(i,1);continue;}
+      ctx.globalAlpha=Math.max(0,p.life/p.max)*fireworksFactor;
+      ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.5,p.life/39),0,Math.PI*2);ctx.fill();
+    }ctx.restore();
+    drawCrowd(t,pct);
+    drawFire(t,amount);
+    raf=requestAnimationFrame(frame);
+  }
+  launch.addEventListener('click',()=>ignite(true));
+  fast.addEventListener('click',()=>ignite(true));
+  close.addEventListener('click',restore);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)restore();});
+  if(ENABLE_REAL_SCHEDULE){
+    const now=Date.now();
+    if(now>=realStart&&now<realEnd)ignite(false);
+    setInterval(()=>{if(!active&&!hideReal&&Date.now()>=realStart&&Date.now()<realEnd)ignite(false);},1000);
+  }
 })();
 </script>
 </body></html>
