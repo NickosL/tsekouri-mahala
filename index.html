@@ -333,6 +333,37 @@ html{scroll-padding-top:92px}
  .program-share-btn{min-height:44px}
  .own-story-actions button,.own-story-actions a{min-height:44px}
 }
+
+/* Tsekouri Stories: isolated preview, independent from existing gallery and animation */
+.tm-stories{padding:64px 0;background:radial-gradient(ellipse at 70% 12%,#73311633,transparent 58%),#120e0c;border-block:1px solid #51301e}
+.tm-stories-head{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.tm-stories .heading{margin-bottom:10px}
+.tm-stories-sub{max-width:680px;color:#cbb6a5;line-height:1.7}
+.tm-stories-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:27px}
+.tm-story-tile{position:relative;display:block;aspect-ratio:9/13;border-radius:20px;overflow:hidden;padding:0;border:2px solid #ba5a26;background:#21130e;cursor:pointer;text-align:left;box-shadow:0 12px 30px #0005}
+.tm-story-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.tm-story-tile:before{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#090504e8);z-index:1}
+.tm-story-tile:hover img{transform:scale(1.05)}
+.tm-story-tile span{position:absolute;bottom:15px;left:15px;right:10px;color:#fff;font-size:15px;font-weight:850;z-index:2;text-shadow:0 2px 6px #000}
+.tm-stories-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:23px}
+.tm-stories-info{color:#d2bbaa;font-size:13px;line-height:1.6}
+.tm-story-modal[hidden]{display:none!important}
+.tm-story-modal{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:18px;background:#000e}
+.tm-story-frame{position:relative;width:min(410px,100%);height:min(790px,calc(100dvh - 36px));overflow:hidden;border-radius:20px;background:#120d0b;box-shadow:0 25px 80px #000}
+.tm-story-photo{width:100%;height:100%;object-fit:contain;display:block;background:#080606}
+.tm-story-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0008,transparent 28%,transparent 70%,#0009)}
+.tm-story-progress{position:absolute;top:15px;left:12px;right:53px;display:flex;gap:5px;z-index:2}
+.tm-story-progress i{height:3px;flex:1;background:#ffffff55;border-radius:5px;overflow:hidden}
+.tm-story-progress i b{height:100%;width:0;display:block;background:#fff}
+.tm-story-progress i.done b{width:100%}
+.tm-story-top{position:absolute;top:32px;left:15px;z-index:2;font-weight:850;text-shadow:0 2px 5px #000}
+.tm-story-close{position:absolute;top:9px;right:9px;z-index:3;cursor:pointer;border:0;border-radius:50%;width:36px;height:36px;color:#fff;background:#2e201bbb;font-size:24px}
+.tm-story-step{position:absolute;top:80px;bottom:70px;width:32%;border:0;background:transparent;cursor:pointer;z-index:2}
+.tm-story-prev{left:0}.tm-story-next{right:0}
+.tm-story-caption{position:absolute;bottom:24px;left:20px;right:20px;color:white;font-size:18px;font-weight:900;text-shadow:0 2px 7px #000;z-index:2;text-align:center}
+.tm-story-tile:focus-visible,.tm-story-close:focus-visible,.tm-story-step:focus-visible{outline:3px solid #ffbd80;outline-offset:-3px}
+@media(max-width:600px){.tm-stories{padding:45px 0}.tm-stories-grid{gap:9px}.tm-story-tile{border-radius:13px}.tm-story-tile span{font-size:11px;left:8px;bottom:9px}}
+@media(prefers-reduced-motion:reduce){.tm-story-tile img{transition:none}}
 </style><meta content="#0e0d0c" name="theme-color"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="#100d0b" name="theme-color"/><meta content="website" property="og:type"/><meta content="el_GR" property="og:locale"/><meta content="Τσεκούρι Μαχαλά" property="og:site_name"/><meta property="og:title" content="Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο &amp; Πρόγραμμα"/><meta property="og:description" content="Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία."/><meta content="summary_large_image" name="twitter:card"/><meta content="index,follow,max-image-preview:large" name="googlebot"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tsekouri-maxala.gr/#website","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά","alternateName":["Tsekouri Maxala","Tsekouri Mahala","Τσεκούρι Μαχαλά Φλώρινα"],"inLanguage":"el-GR","description":"Επίσημη ιστοσελίδα της εθελοντικής ομάδας Τσεκούρι Μαχαλά για τις παραδοσιακές Φωτιές της Φλώρινας.","publisher":{"@id":"https://tsekouri-maxala.gr/#group"}},{"@type":"Organization","@id":"https://tsekouri-maxala.gr/#group","name":"Εθελοντική ομάδα Τσεκούρι Μαχαλά","alternateName":["Τσεκούρι Μαχαλά","Tsekouri Maxala","Tsekouri Mahala"],"url":"https://tsekouri-maxala.gr/","description":"Εθελοντική ομάδα γειτονιάς που συμμετέχει στο χριστουγεννιάτικο έθιμο των Φωτιών της Φλώρινας.","sameAs":["https://www.facebook.com/tsekourimaxala/","https://www.instagram.com/tsekouri_maxala/"],"areaServed":{"@type":"Place","name":"Φλώρινα, Δυτική Μακεδονία, Ελλάδα"}},{"@type":"WebPage","@id":"https://tsekouri-maxala.gr/#webpage","url":"https://tsekouri-maxala.gr/","name":"Τσεκούρι Μαχαλά | Φωτιές Φλώρινας 2026 – Έθιμο & Πρόγραμμα","description":"Τσεκούρι Μαχαλά (Tsekouri Maxala): η παρέα μας στις Φωτιές της Φλώρινας! Δείτε το έθιμο, το πρόγραμμα 21–23 Δεκεμβρίου 2026, φωτογραφίες και τοποθεσία.","inLanguage":"el-GR","isPartOf":{"@id":"https://tsekouri-maxala.gr/#website"},"about":[{"@type":"Thing","name":"Φωτιές της Φλώρινας"},{"@type":"Thing","name":"Χριστουγεννιάτικα έθιμα Φλώρινας"}],"primaryImageOfPage":{"@type":"ImageObject","url":"https://tsekouri-maxala.gr/assets/photo-02.webp"}}]}</script><style>
 /* Sponsor menu refinements */
 .navlinks{gap:15px}.navlinks a{font-size:12px}.navlinks a[href="#chorigoi"]{color:#ffb178;font-weight:850}.sponsor-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.sponsor-bottom .btn{white-space:nowrap}
@@ -400,7 +431,31 @@ html{scroll-padding-top:92px}
 </figure>
 </div>
 </div>
-</section><section class="section" id="photos"><div class="wrap"><div class="kicker">ΣΤΙΓΜΕΣ ΑΠΟ ΤΗ ΦΩΤΙΑ</div><h2 class="heading">Η νύχτα ζωντανεύει.</h2><p class="muted">Αληθινές στιγμές από το αρχείο της ομάδας: η προετοιμασία, η κατασκευή και η μεγάλη νύχτα της φωτιάς.</p><div aria-label="Συλλογή φωτογραφιών" class="carousel-box"><div class="carousel-track" id="photoTrack"><div class="slide"><img alt="Η μεγάλη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 1: Η μεγάλη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-02.webp" tabindex="0"/><div class="slide-label">Η μεγάλη φωτιά</div></div><div class="slide"><img alt="Φλόγες και σπίθες" aria-label="Μεγέθυνση φωτογραφίας 2: Φλόγες και σπίθες" decoding="async" loading="lazy" role="button" src="assets/photo-05.webp" tabindex="0"/><div class="slide-label">Φλόγες και σπίθες</div></div><div class="slide"><img alt="Η παρέα στη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 3: Η παρέα στη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-06.webp" tabindex="0"/><div class="slide-label">Η παρέα στη φωτιά</div></div><div class="slide"><img alt="Το χτίσιμο της φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 4: Το χτίσιμο της φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-03.webp" tabindex="0"/><div class="slide-label">Το χτίσιμο της φωτιάς</div></div><div class="slide"><img alt="Η προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 5: Η προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-07.webp" tabindex="0"/><div class="slide-label">Η προετοιμασία</div></div><div class="slide"><img alt="Η φωτιά της γειτονιάς" aria-label="Μεγέθυνση φωτογραφίας 6: Η φωτιά της γειτονιάς" decoding="async" loading="lazy" role="button" src="assets/photo-08.webp" tabindex="0"/><div class="slide-label">Η φωτιά της γειτονιάς</div></div><div class="slide"><img alt="Η προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 7: Η προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-09.webp" tabindex="0"/><div class="slide-label">Η προετοιμασία</div></div><div class="slide"><img alt="Η φωτιά πριν το άναμμα" aria-label="Μεγέθυνση φωτογραφίας 8: Η φωτιά πριν το άναμμα" decoding="async" loading="lazy" role="button" src="assets/photo-10.webp" tabindex="0"/><div class="slide-label">Η φωτιά πριν το άναμμα</div></div><div class="slide"><img alt="Μια νύχτα παράδοσης" aria-label="Μεγέθυνση φωτογραφίας 9: Μια νύχτα παράδοσης" decoding="async" loading="lazy" role="button" src="assets/photo-11.webp" tabindex="0"/><div class="slide-label">Μια νύχτα παράδοσης</div></div><div class="slide"><img alt="Η παράδοση από κοντά" aria-label="Μεγέθυνση φωτογραφίας 10: Η παράδοση από κοντά" decoding="async" loading="lazy" role="button" src="assets/photo-12.webp" tabindex="0"/><div class="slide-label">Η παράδοση από κοντά</div></div><div class="slide"><img alt="Άναμμα φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 11: Άναμμα φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-13.webp" tabindex="0"/><div class="slide-label">Άναμμα φωτιάς</div></div><div class="slide"><img alt="Η κατασκευή" aria-label="Μεγέθυνση φωτογραφίας 12: Η κατασκευή" decoding="async" loading="lazy" role="button" src="assets/photo-14.webp" tabindex="0"/><div class="slide-label">Η κατασκευή</div></div><div class="slide"><img alt="Παλιές στιγμές" aria-label="Μεγέθυνση φωτογραφίας 13: Παλιές στιγμές" decoding="async" loading="lazy" role="button" src="assets/photo-15.webp" tabindex="0"/><div class="slide-label">Παλιές στιγμές</div></div><div class="slide"><img alt="Αναμνήσεις της φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 14: Αναμνήσεις της φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-16.webp" tabindex="0"/><div class="slide-label">Αναμνήσεις της φωτιάς</div></div><div class="slide"><img alt="Ξύλα και προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 15: Ξύλα και προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-17.webp" tabindex="0"/><div class="slide-label">Ξύλα και προετοιμασία</div></div><div class="slide"><img alt="Η παρέα γύρω από τη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 16: Η παρέα γύρω από τη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-18.webp" tabindex="0"/><div class="slide-label">Η παρέα γύρω από τη φωτιά</div></div></div><button aria-label="Προηγούμενη φωτογραφία" class="car-arrow prev" onclick="changeSlide(-1)" type="button">‹</button><button aria-label="Επόμενη φωτογραφία" class="car-arrow next" onclick="changeSlide(1)" type="button">›</button></div><div aria-label="Επιλογή φωτογραφίας" class="car-dots" id="photoDots"></div><p class="note">Σύρε για περισσότερες φωτογραφίες · Πάτησε μια εικόνα για πλήρη οθόνη.</p></div></section><section class="section" id="topos"><div class="wrap map-layout">
+</section>
+<section class="tm-stories" id="stigmes" aria-labelledby="tm-stories-heading">
+  <div class="wrap">
+    <div class="tm-stories-head"><div><div class="kicker">🔥 ΟΙ ΣΤΙΓΜΕΣ ΣΑΣ</div><h2 class="heading" id="tm-stories-heading">Οι στιγμές του Τσεκούρι Μαχαλά</h2><p class="tm-stories-sub">Μια βραδιά, μια φωτιά, εκατοντάδες αναμνήσεις. Δες πώς θα εμφανίζονται οι στιγμές της παρέας μας, σε κάθετα Stories που αλλάζουν κάθε 5 δευτερόλεπτα.</p></div></div>
+    <div class="tm-stories-grid" aria-label="Δοκιμαστική προεπισκόπηση Stories">
+      <button class="tm-story-tile" type="button" data-tm-story="0" aria-label="Προβολή Story: Η φωτιά μας"><img src="assets/photo-02.webp" loading="lazy" alt="Η φωτιά του Τσεκούρι Μαχαλά"><span>🔥 Η φωτιά μας</span></button>
+      <button class="tm-story-tile" type="button" data-tm-story="1" aria-label="Προβολή Story: Η παρέα"><img src="assets/photo-03.webp" loading="lazy" alt="Στιγμή από τη συλλογή της ομάδας"><span>❤️ Η παρέα</span></button>
+      <button class="tm-story-tile" type="button" data-tm-story="2" aria-label="Προβολή Story: Η μεγάλη νύχτα"><img src="assets/photo-04.webp" loading="lazy" alt="Η μεγάλη νύχτα της φωτιάς"><span>✨ Η μεγάλη νύχτα</span></button>
+    </div>
+    <div class="tm-stories-actions"><button type="button" class="btn" id="tm-stories-upload-info">📸 Μοιράσου τη στιγμή σου</button><span class="tm-stories-info" id="tm-stories-status" role="status">Προεπισκόπηση με φωτογραφίες της ομάδας. Οι αποστολές επισκεπτών δεν έχουν ανοίξει ακόμη.</span></div>
+    <p class="note">Όταν ενεργοποιηθεί το σύστημα, οι εγκεκριμένες φωτογραφίες θα προβάλλονται για 24 ώρες. Δεν γίνεται αποστολή φωτογραφιών σε αυτή τη δοκιμαστική έκδοση.</p>
+  </div>
+</section>
+<div class="tm-story-modal" id="tm-story-modal" hidden role="dialog" aria-modal="true" aria-label="Προβολή στιγμών Τσεκούρι Μαχαλά">
+  <div class="tm-story-frame">
+    <img class="tm-story-photo" id="tm-story-photo" alt="" src="assets/photo-02.webp">
+    <div class="tm-story-shade"></div><div class="tm-story-progress" id="tm-story-progress" aria-hidden="true"></div>
+    <div class="tm-story-top">🔥 Τσεκούρι Μαχαλά · Προεπισκόπηση</div>
+    <button class="tm-story-close" id="tm-story-close" type="button" aria-label="Κλείσιμο Stories">×</button>
+    <button class="tm-story-step tm-story-prev" id="tm-story-prev" type="button" aria-label="Προηγούμενο Story"></button>
+    <button class="tm-story-step tm-story-next" id="tm-story-next" type="button" aria-label="Επόμενο Story"></button>
+    <div class="tm-story-caption" id="tm-story-caption"></div>
+  </div>
+</div>
+<section class="section" id="photos"><div class="wrap"><div class="kicker">ΣΤΙΓΜΕΣ ΑΠΟ ΤΗ ΦΩΤΙΑ</div><h2 class="heading">Η νύχτα ζωντανεύει.</h2><p class="muted">Αληθινές στιγμές από το αρχείο της ομάδας: η προετοιμασία, η κατασκευή και η μεγάλη νύχτα της φωτιάς.</p><div aria-label="Συλλογή φωτογραφιών" class="carousel-box"><div class="carousel-track" id="photoTrack"><div class="slide"><img alt="Η μεγάλη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 1: Η μεγάλη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-02.webp" tabindex="0"/><div class="slide-label">Η μεγάλη φωτιά</div></div><div class="slide"><img alt="Φλόγες και σπίθες" aria-label="Μεγέθυνση φωτογραφίας 2: Φλόγες και σπίθες" decoding="async" loading="lazy" role="button" src="assets/photo-05.webp" tabindex="0"/><div class="slide-label">Φλόγες και σπίθες</div></div><div class="slide"><img alt="Η παρέα στη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 3: Η παρέα στη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-06.webp" tabindex="0"/><div class="slide-label">Η παρέα στη φωτιά</div></div><div class="slide"><img alt="Το χτίσιμο της φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 4: Το χτίσιμο της φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-03.webp" tabindex="0"/><div class="slide-label">Το χτίσιμο της φωτιάς</div></div><div class="slide"><img alt="Η προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 5: Η προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-07.webp" tabindex="0"/><div class="slide-label">Η προετοιμασία</div></div><div class="slide"><img alt="Η φωτιά της γειτονιάς" aria-label="Μεγέθυνση φωτογραφίας 6: Η φωτιά της γειτονιάς" decoding="async" loading="lazy" role="button" src="assets/photo-08.webp" tabindex="0"/><div class="slide-label">Η φωτιά της γειτονιάς</div></div><div class="slide"><img alt="Η προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 7: Η προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-09.webp" tabindex="0"/><div class="slide-label">Η προετοιμασία</div></div><div class="slide"><img alt="Η φωτιά πριν το άναμμα" aria-label="Μεγέθυνση φωτογραφίας 8: Η φωτιά πριν το άναμμα" decoding="async" loading="lazy" role="button" src="assets/photo-10.webp" tabindex="0"/><div class="slide-label">Η φωτιά πριν το άναμμα</div></div><div class="slide"><img alt="Μια νύχτα παράδοσης" aria-label="Μεγέθυνση φωτογραφίας 9: Μια νύχτα παράδοσης" decoding="async" loading="lazy" role="button" src="assets/photo-11.webp" tabindex="0"/><div class="slide-label">Μια νύχτα παράδοσης</div></div><div class="slide"><img alt="Η παράδοση από κοντά" aria-label="Μεγέθυνση φωτογραφίας 10: Η παράδοση από κοντά" decoding="async" loading="lazy" role="button" src="assets/photo-12.webp" tabindex="0"/><div class="slide-label">Η παράδοση από κοντά</div></div><div class="slide"><img alt="Άναμμα φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 11: Άναμμα φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-13.webp" tabindex="0"/><div class="slide-label">Άναμμα φωτιάς</div></div><div class="slide"><img alt="Η κατασκευή" aria-label="Μεγέθυνση φωτογραφίας 12: Η κατασκευή" decoding="async" loading="lazy" role="button" src="assets/photo-14.webp" tabindex="0"/><div class="slide-label">Η κατασκευή</div></div><div class="slide"><img alt="Παλιές στιγμές" aria-label="Μεγέθυνση φωτογραφίας 13: Παλιές στιγμές" decoding="async" loading="lazy" role="button" src="assets/photo-15.webp" tabindex="0"/><div class="slide-label">Παλιές στιγμές</div></div><div class="slide"><img alt="Αναμνήσεις της φωτιάς" aria-label="Μεγέθυνση φωτογραφίας 14: Αναμνήσεις της φωτιάς" decoding="async" loading="lazy" role="button" src="assets/photo-16.webp" tabindex="0"/><div class="slide-label">Αναμνήσεις της φωτιάς</div></div><div class="slide"><img alt="Ξύλα και προετοιμασία" aria-label="Μεγέθυνση φωτογραφίας 15: Ξύλα και προετοιμασία" decoding="async" loading="lazy" role="button" src="assets/photo-17.webp" tabindex="0"/><div class="slide-label">Ξύλα και προετοιμασία</div></div><div class="slide"><img alt="Η παρέα γύρω από τη φωτιά" aria-label="Μεγέθυνση φωτογραφίας 16: Η παρέα γύρω από τη φωτιά" decoding="async" loading="lazy" role="button" src="assets/photo-18.webp" tabindex="0"/><div class="slide-label">Η παρέα γύρω από τη φωτιά</div></div></div><button aria-label="Προηγούμενη φωτογραφία" class="car-arrow prev" onclick="changeSlide(-1)" type="button">‹</button><button aria-label="Επόμενη φωτογραφία" class="car-arrow next" onclick="changeSlide(1)" type="button">›</button></div><div aria-label="Επιλογή φωτογραφίας" class="car-dots" id="photoDots"></div><p class="note">Σύρε για περισσότερες φωτογραφίες · Πάτησε μια εικόνα για πλήρη οθόνη.</p></div></section><section class="section" id="topos"><div class="wrap map-layout">
 <div class="map-info">
 <div class="kicker">ΠΟΥ ΘΑ ΜΑΣ ΒΡΕΙΣ</div>
 <h2 class="heading">Εδώ ανάβει η φωτιά μας.</h2>
@@ -755,6 +810,50 @@ window.changeSlide=(delta)=>show(pos+delta);let touchX=null;track.addEventListen
  nav.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{nav.open=false;}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')nav.open=false;});
  document.addEventListener('click',e=>{if(nav.open&&!nav.contains(e.target))nav.open=false;});
+})();
+</script>
+
+<script>
+/* Tsekouri Stories preview: does not call an upload API or change the existing animation. */
+(()=>{
+  const data=[
+    {src:'assets/photo-02.webp',label:'🔥 Η φωτιά μας'},
+    {src:'assets/photo-03.webp',label:'❤️ Η παρέα'},
+    {src:'assets/photo-04.webp',label:'✨ Η μεγάλη νύχτα'}
+  ];
+  const modal=document.getElementById('tm-story-modal');
+  const photo=document.getElementById('tm-story-photo');
+  const caption=document.getElementById('tm-story-caption');
+  const progress=document.getElementById('tm-story-progress');
+  const close=document.getElementById('tm-story-close');
+  const previous=document.getElementById('tm-story-prev');
+  const next=document.getElementById('tm-story-next');
+  const info=document.getElementById('tm-stories-upload-info');
+  const status=document.getElementById('tm-stories-status');
+  if(!modal||!photo||!caption||!progress||!close||!previous||!next)return;
+  let index=0, timer=null, priorFocus=null;
+  function stop(){if(timer!==null){clearTimeout(timer);timer=null;}}
+  function show(n){
+    stop();index=(n+data.length)%data.length;
+    photo.src=data[index].src;photo.alt=data[index].label;caption.textContent=data[index].label;
+    progress.replaceChildren();
+    data.forEach((_,i)=>{
+      const rail=document.createElement('i');const bar=document.createElement('b');rail.append(bar);
+      if(i<index)rail.className='done';
+      if(i===index){bar.animate([{width:'0%'},{width:'100%'}],{duration:5000,fill:'forwards'});}
+      progress.append(rail);
+    });
+    timer=setTimeout(()=>{if(index===data.length-1)hide();else show(index+1);},5000);
+  }
+  function open(n){priorFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';show(n);close.focus();}
+  function hide(){stop();modal.hidden=true;document.body.style.overflow='';if(priorFocus?.focus)priorFocus.focus();}
+  document.querySelectorAll('[data-tm-story]').forEach(button=>button.addEventListener('click',()=>open(Number(button.dataset.tmStory))));
+  close.addEventListener('click',hide);
+  previous.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',()=>{if(index===data.length-1)hide();else show(index+1);});
+  modal.addEventListener('click',e=>{if(e.target===modal)hide();});
+  document.addEventListener('keydown',e=>{if(modal.hidden)return;if(e.key==='Escape')hide();else if(e.key==='ArrowRight')show(index+1);else if(e.key==='ArrowLeft')show(index-1);});
+  if(info&&status)info.addEventListener('click',()=>{status.textContent='📸 Η αποστολή φωτογραφιών θα ενεργοποιηθεί αφού ολοκληρωθούν οι έλεγχοι ασφαλείας.';});
 })();
 </script>
 </body></html>
